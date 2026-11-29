@@ -1,6 +1,6 @@
 # Template file for 'gram'
 pkgname=gram
-version=3.5.2
+version=3.6.1
 revision=1
 build_style=cargo
 build_helper=rust
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later OR Apache-2.0"
 homepage="https://gram.liten.app"
 distfiles="https://codeberg.org/GramEditor/gram/archive/${version}.tar.gz"
-checksum=ba51b234cc2e947c68881675028fac9649216f601d205dd3b56083388a48697d
+checksum=71c2d31e9311fd0552af57800bff92fb90fd8661d721c6874cb8dcfb8042dbe4
 nocross=yes
 _appid=se.ziran.Gram
 

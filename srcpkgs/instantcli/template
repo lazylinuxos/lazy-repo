@@ -1,6 +1,6 @@
 # Template file for 'instantcli'
 pkgname=instantcli
-version=0.17.0
+version=0.18.0
 revision=1
 build_style=cargo
 build_helper="rust"
@@ -15,7 +15,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-2.0-only"
 homepage="https://instantos.io"
 distfiles="https://github.com/instantOS/instantCLI/archive/refs/tags/v${version}.tar.gz"
-checksum=65a41afc6def159301a3dad4f60b0091545ea330cf5abda91f7f20f1e261be88
+checksum=8c3afe4ed51f7eff3a29b367242f9af68a9009e6a85fdc821f7074e6a822e358
 
 do_install() {
 	vbin target/${RUST_TARGET}/release/ins

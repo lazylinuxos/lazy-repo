@@ -1,6 +1,6 @@
 # Template file for 'syswatch'
 pkgname=syswatch
-version=0.14.5
+version=0.14.6
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config nasm"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://www.netwatchlabs.com"
 distfiles="https://github.com/matthart1983/syswatch/archive/refs/tags/v${version}.tar.gz"
-checksum=660855f2d03dbc5cea6921a0ebd66b97d55eac3b83c27bef525802c9f189668d
+checksum=a3ea52bc80c8188f0085a65588fdab6b6d852d80a159c1ba898822243d2b1aa1
 
 post_install() {
 	vdoc README.md
