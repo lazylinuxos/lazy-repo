@@ -1,6 +1,6 @@
 # Template file for 'ladybird'
 pkgname=ladybird
-version=2026.47.8
+version=2026.48.2
 revision=1
 archs="x86_64"
 _vcpkg_rev=8f363bdc11359ede4bc51e5eb32a2617538049c8
@@ -20,7 +20,7 @@ license="BSD-2-Clause"
 homepage="https://github.com/LadybirdBrowser/ladybird"
 distfiles="https://github.com/LadybirdBrowser/ladybird/archive/refs/tags/${version}.tar.gz
  https://github.com/microsoft/vcpkg/archive/${_vcpkg_rev}.tar.gz>vcpkg.tar.gz"
-checksum="77edac3a0e9635fa1ad4efe9f35210559787545da259a0d13a2ca9c3fa3d1f35
+checksum="d589c14cb5f0b3f6c37892866db135107c7e078c60f5c5216f9858f2ec5c88cf
  058b2acdb61d9d775a6cbbfe493e13fbe1b4aa675de97676f114c631fd4d3d3f"
 skip_extraction="vcpkg.tar.gz"
 nostrip=yes
