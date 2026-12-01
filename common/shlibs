@@ -1009,7 +1009,7 @@ libwapcaplet.so.0 libwapcaplet-0.1.0_1
 libcss.so.0 libcss-0.1.1_1
 libhubbub.so.0 libhubbub-0.1.1_1
 libhs.so.5 vectorscan-5.4.11_1
-liblutok.so.3 lutok-0.4_1
+liblutok.so.4 lutok-0.7.1_1
 libmtdev.so.1 mtdev-1.1.2_1
 libcryptsetup.so.12 libcryptsetup-2.3.4_2
 libgusb.so.2 libgusb-0.1.3_1
@@ -1896,7 +1896,7 @@ libqwt-qt5.so.6.3 qwt-6.3.0_1
 libqwt-qt6.so.6.3 qwt-qt6-6.3.0_1
 
 # KDE6 plasma-frameworks
-KDE_Frameworks.6.31 kf6-base-6.31.0_1
+KDE_Frameworks.6.32 kf6-base-6.32.0_1
 libKF6BreezeIcons.so.6 libbreeze-icons-6.19.0_1
 libKF6Attica.so.6 kf6-attica-6.19.0_1
 libKF6Baloo.so.6 kf6-baloo-6.19.0_1
@@ -2997,7 +2997,7 @@ libKPropertyWidgets3.so.4 kproperty-3.1.0_1
 libKPropertyCore3.so.4 kproperty-3.1.0_1
 libKReport3.so.4 kreport-3.1.0_1
 libbotan-3.so.12 botan-3.12.0_1
-libswipl.so.10 swi-prolog-10.0.0_1
+libswipl.so.11 swi-prolog-11.0.0_1
 libpcre2-16.so.0 libpcre2-10.22_1
 libpcre2-32.so.0 libpcre2-10.22_1
 libpcre2-8.so.0 libpcre2-10.22_1
@@ -4137,10 +4137,10 @@ libsepol.so.2 libsepol-3.11_1
 libfrrcares.so.0 libfrr-7.3.1_1
 libhugetlbfs.so.0 libhugetlbfs-2.22_1
 libmonocypher.so.4 monocypher-4.0.1_1
-libkpathsea.so.6 texlive-20200406_1
-libtexluajit.so.2 texlive-LuaTeX-20200406_1
-libtexlua53.so.5 texlive-LuaTeX-20200406_1
-libptexenc.so.1 texlive-20200406_1
+libkpathsea.so.6 libkpathsea-20260301_4
+libtexluajit.so.2 libtexlua-20260301_4
+libtexlua53.so.5 libtexlua-20260301_4
+libptexenc.so.1 libptexenc-20260301_4
 libsynctex.so.2 libsynctex-20200406_3
 libdolphinvcs.so.6 dolphin-24.02.0_1
 libocl.so.2019.07 opencamlib-2019.07_1
@@ -4577,9 +4577,9 @@ libplayerctl.so.2 playerctl-2.4.1_1
 libwireplumber-0.5.so.0 wireplumber-0.5.2_1
 libjodycode.so.4 libjodycode-4.1.2_1
 libgsoapssl++-2.8.145.so gsoap-2.8.145_1
-libjxl.so.0.12 libjxl-0.12.0_1
-libjxl_cms.so.0.12 libjxl-0.12.0_1
-libjxl_threads.so.0.12 libjxl-0.12.0_1
+libjxl.so.0.13 libjxl-0.13.0_1
+libjxl_cms.so.0.13 libjxl-0.13.0_1
+libjxl_threads.so.0.13 libjxl-0.13.0_1
 libvmaf.so.3 vmaf-3.0.0_1
 liblc3.so.1 liblc3-1.0.3_1
 libmimalloc.so.3 mimalloc-3.4.1_1
@@ -4617,8 +4617,8 @@ libliftoff.so.0 libliftoff-0.4.1_1
 libscfg.so libscfg-0.1.1_1
 libmsgraph-0.so.1 msgraph-0.2.1_1
 libgtk-session-lock.so.0 gtk-session-lock-0.2.0_1
-libcamera.so.0.7 libcamera-0.7.0_1
-libcamera-base.so.0.7 libcamera-0.7.0_1
+libcamera.so.0.8 libcamera-0.8.0_1
+libcamera-base.so.0.8 libcamera-0.8.0_1
 /usr/lib/lua/5.1/lpeg.so lua51-lpeg-1.1.0_2
 libopenrazer.so.0 libopenrazer-0.2.0_1
 libstaroffice-0.0.so.0 libstaroffice-0.0.7_1
@@ -4660,7 +4660,7 @@ libngtcp2.so.16 ngtcp2-1.13.0_1
 libngtcp2_crypto_ossl.so.0 ngtcp2-1.13.0_1
 libprom.so prometheus-client-c-0.1.3_1
 libqlementine.so.1 qlementine-1.2.2_1
-libdatovka.so.8 libdatovka-0.7.0_1
+libdatovka.so.11 libdatovka-0.8.0_1
 libhyprutils.so.10 hyprutils-0.11.0_1
 libblake3.so.0 libblake3-1.8.2_1
 libsexp.so.1 sfsexp-1.4.1_1
