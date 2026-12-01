@@ -1,6 +1,6 @@
 # Template file for 'aethertune'
 pkgname=aethertune
-version=0.12.0
+version=0.12.1
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/nevermore23274/AetherTune"
 distfiles="https://github.com/nevermore23274/AetherTune/archive/refs/tags/v${version}.tar.gz"
-checksum=f6c30417ef51aad9d18c04581c47cd65e6d4d4d7bc099c1268dbe630a2ae18a2
+checksum=d6a088d0ead48f53162a5dc067320335f41dd09a74f6658d5c723163fc360ffd
 
 post_install() {
 	vmkdir usr/bin/

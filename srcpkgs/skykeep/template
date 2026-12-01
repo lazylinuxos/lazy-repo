@@ -1,6 +1,6 @@
 # Template file for 'skykeep'
 pkgname=skykeep
-version=0.1.48
+version=0.1.52
 revision=1
 build_style=cargo
 build_helper="rust"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/YashwanthKamireddi/Skykeep"
 distfiles="https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v${version}.tar.gz"
-checksum="c523cf7a8a1ad136822424da033ab9c0b795bf49e93e58f88134244da09f9c53"
+checksum="2a1465946349fd1ac6574d85a25121506819e321badf7a0bb9d09256407eea94"
 
 do_configure() {
     cargo fetch --locked
