@@ -1,6 +1,6 @@
 # Template file for 'go-task'
 pkgname=go-task
-version=3.54.0
+version=3.55.0
 revision=1
 build_style=go
 go_import_path="github.com/go-task/task/v3"
@@ -12,7 +12,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://taskfile.dev"
 distfiles="https://github.com/go-task/task/archive/refs/tags/v${version}.tar.gz"
-checksum=d9e92770c2c18f135701431d04bb24fb77b5f13464699683892bdfc0b26f2eb8
+checksum=46dd88f70bfb2bb5592a535c3dc59a8f05c7422ef26ccc17b59bef758b16633b
 
 post_install() {
 	vlicense LICENSE

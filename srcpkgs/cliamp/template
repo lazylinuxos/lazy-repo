@@ -1,6 +1,6 @@
 # Template file for 'cliamp'
 pkgname=cliamp
-version=2.4.1
+version=2.5.0
 revision=1
 build_style=go
 go_import_path="github.com/bjarneo/cliamp"
@@ -13,7 +13,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/bjarneo/cliamp"
 distfiles="https://github.com/bjarneo/cliamp/archive/refs/tags/v${version}.tar.gz"
-checksum=fb5e43513b71287cd1db39403a293436b38db2ffa73fcd820a34ba3a73d2523e
+checksum=80cdbb837892a5f5351c4389264fed6933e68756b5e6e71a395eaa2abb6ad30e
 
 post_install() {
 	vinstall cliamp.desktop 644 usr/share/applications
