@@ -32,13 +32,6 @@ do_install() {
 
     vbin target/release/quince-app skykeep
 
-    vsed -i -e 's/{{name}}/Skykeep/' \
-        -e 's/{{comment}}/Your iCloud, on this computer/' \
-        -e 's/{{exec}}/skykeep/g' \
-        -e "s/{{icon}}/${_id}/" \
-        -e 's/{{categories}}/Office;Calendar;ContactManagement;/' \
-        "packaging/${_id}.desktop.in"
-
     vinstall "packaging/${_id}.desktop.in" 644 \
         usr/share/applications "${_id}.desktop"
 
@@ -66,9 +59,9 @@ do_install() {
     for app in notes reminders calendar contacts drive photos send; do
         icon_name="${app^}"
 
-        vinstall "packaging/icons/apps/${app}.svg" 644 \
+        vinstall "packaging/icons/apps/${app}-256.png" 644 \
             usr/share/icons/hicolor/scalable/apps \
-            "${_id}.${icon_name}.svg"
+            "${_id}.${icon_name}.png"
     done
 
     # GNOME Shell search provider
@@ -93,5 +86,8 @@ do_install() {
         644 usr/share/nemo/actions
 
     vinstall packaging/file-managers/skykeep_send_to_iphone.py \
-        644 usr/share/nautilus-python/extensions        
+        644 usr/share/nautilus-python/extensions
+
+    vinstall ${FILESDIR}/io.github.yashwanthkamireddi.Skykeep.desktop \
+        644 usr/share/applications              
 }
