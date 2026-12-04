@@ -1,6 +1,6 @@
 # Template file for 'skykeep'
 pkgname=skykeep
-version=0.1.57
+version=0.1.58
 revision=1
 build_style=cargo
 build_helper="rust"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/YashwanthKamireddi/Skykeep"
 distfiles="https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v${version}.tar.gz"
-checksum="66791a20223cd24dd249fa5bfde5b22938c277c6c90aaaae46d39227a8be172c"
+checksum="e06d6bd4e47cea6e1f8e74263764d63bfc3466bd5bf433fd2455e37e3ff789ee"
 
 do_configure() {
     cargo fetch --locked
@@ -89,5 +89,5 @@ do_install() {
         644 usr/share/nautilus-python/extensions
 
     vinstall ${FILESDIR}/io.github.yashwanthkamireddi.Skykeep.desktop \
-        644 usr/share/applications
+        644 usr/share/applications              
 }
