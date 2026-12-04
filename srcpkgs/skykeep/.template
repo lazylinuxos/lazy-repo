@@ -22,6 +22,9 @@ do_configure() {
 }
 
 do_build() {
+	export CARGO_PROFILE_RELEASE_LTO=false
+	export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+	export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
     npm run build
     cargo build --release --frozen -p quince-app
 }
