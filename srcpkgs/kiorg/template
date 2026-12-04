@@ -1,6 +1,6 @@
 # Template file for 'kiorg'
 pkgname=kiorg
-version=1.7.0
+version=1.7.1
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config clang llvm"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/houqp/kiorg"
 distfiles="https://github.com/houqp/kiorg/archive/refs/tags/v${version}.tar.gz"
-checksum=193acfcedb588659c3829b7e2279526d5a9d05a643ed4b11ad1cea8904ae8079
+checksum=44eaffac9095670d4b674302f2c78c68c95cf99ae1ee4f6a4bb9edbedb5795cf
 
 post_extract() {
 	cp -r ${FILESDIR}/pdf_fonts assets/

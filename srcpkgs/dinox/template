@@ -1,6 +1,6 @@
 # Template file for 'dinox'
 pkgname=dinox
-version=2.4.8
+version=2.4.9
 revision=1
 build_style=meson
 configure_args="
@@ -26,4 +26,4 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://dinox.im"
 distfiles="https://git.dinox.im/dinoxim/dinox/archive/v${version}.tar.gz"
-checksum=23111abf0086c85866a5ea11744b7e9437b207a0150e51c8656bf66d512f8ac4
+checksum=96cd71dfd772a94b1d2fc96a8f7182ececb210fa4924f7be5afc30130de53ca9
