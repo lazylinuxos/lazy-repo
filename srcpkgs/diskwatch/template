@@ -1,6 +1,6 @@
 # Template file for 'diskwatch'
 pkgname=diskwatch
-version=0.7.2
+version=0.7.3
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config nasm"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://www.netwatchlabs.com"
 distfiles="https://github.com/matthart1983/diskwatch/archive/refs/tags/v${version}.tar.gz"
-checksum=7990caf4e1279bf853d4e0a8e630dae6826c4282d9d9c598fb19c10f99a42877
+checksum=a83bfb30ef6552dd72068a4740ee41f97453a91d8ce6c5b6fd2f86a78e0cf472
 
 post_install() {
 	vdoc README.md

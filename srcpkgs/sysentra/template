@@ -1,6 +1,6 @@
 # Template file for 'sysentra'
 pkgname=sysentra
-version=0.5.0
+version=0.6.0
 revision=1
 hostmakedepends="go wails3 nodejs pkg-config"
 makedepends="gtk4-devel libwebkitgtk60-devel"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="BSD-2-Clause"
 homepage="https://github.com/nerdyslacker/Sysentra"
 distfiles="https://github.com/nerdyslacker/Sysentra/archive/refs/tags/v${version}.tar.gz"
-checksum=be89fedcb254ff05382d3d6a953702e07b91942835378f94ac3c324902f25d7f
+checksum=636f345c30d59e85a9a0096c9dd5bb490536e3bf402392be3aa18504e7656049
 nopie=yes
 
 do_build() {
