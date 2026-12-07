@@ -1,6 +1,6 @@
 # Template file for 'netwatch'
 pkgname=netwatch
-version=1.0.0
+version=1.0.2
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -11,7 +11,7 @@ license="MIT"
 homepage="https://www.netwatchlabs.com"
 changelog="https://raw.githubusercontent.com/matthart1983/netwatch/refs/heads/main/CHANGELOG.md"
 distfiles="https://github.com/matthart1983/netwatch/archive/refs/tags/v${version}.tar.gz"
-checksum=3cf1616c734b51864f16d2672c3f53a983af9055a58a153584ad4ab98cdb55ec
+checksum=aafff3b8e81433510421ab19d15df308df7c5979d01120d64d3c17eee7cefa25
 
 post_install() {
 	vdoc README.md
