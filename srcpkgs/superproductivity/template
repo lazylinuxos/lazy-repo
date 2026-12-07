@@ -1,6 +1,6 @@
 # Template file for 'superproductivity'
 pkgname=superproductivity
-version=20.2.0
+version=20.3.2
 revision=1
 _electronver=35
 _electron="electron${_electronver}"
@@ -12,7 +12,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://super-productivity.com"
 distfiles="https://github.com/super-productivity/super-productivity/archive/v${version}.tar.gz"
-checksum=58001ec0b2866812441483248f6c719f987c732f920a9e2f54383ab1b7faf28c
+checksum=2205056ff40a498d1a09b663dd2ef9e993725b1568042c0e4da9d058f12e98fe
 
 do_build() {
 	_electron_ver=$(cat ${_electron_dist}/version)
