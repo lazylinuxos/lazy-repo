@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+/usr/libexec/sysentrad --recover-driver-switch
+exec chpst -b sysentra-driver-recovery pause

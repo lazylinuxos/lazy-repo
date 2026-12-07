@@ -18,6 +18,14 @@ checksum=918337c7c776b8771bc4f69cd27c63eb5e33cfb87e62f6ed6de091a6fb350ca5
 nocross=yes
 _appid=se.ziran.Gram
 
+export CARGO_PROFILE_RELEASE_LTO=false
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=32
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
+export CARGO_PROFILE_RELEASE_DEBUG=0
+export CARGO_PROFILE_RELEASE_INCREMENTAL=false
+export CARGO_BUILD_JOBS=1
+export CMAKE_BUILD_PARALLEL_LEVEL=1
+
 pre_build() {
 	cargo fetch --locked --target "$(rustc --print host-tuple)"
 

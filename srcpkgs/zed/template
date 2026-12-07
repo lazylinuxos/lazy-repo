@@ -19,6 +19,14 @@ conflicts="zed-bin>=0"
 replaces="zed-bin>=0"
 _appid=dev.zed.Zed
 
+export CARGO_PROFILE_RELEASE_LTO=false
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=32
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
+export CARGO_PROFILE_RELEASE_DEBUG=0
+export CARGO_PROFILE_RELEASE_INCREMENTAL=false
+export CARGO_BUILD_JOBS=1
+export CMAKE_BUILD_PARALLEL_LEVEL=1
+
 pre_build() {
 	cargo fetch --locked --target "$(rustc --print host-tuple)"
 

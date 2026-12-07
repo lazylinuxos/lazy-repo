@@ -1,0 +1,55 @@
+# Template file for 'ost'
+pkgname=ost
+version=0.4.2
+revision=1
+archs="x86_64"
+build_style=cargo
+build_helper="rust qmake6"
+configure_args="-p ost-desktop -p teams-cli --features teams-cli/audio"
+hostmakedepends="cmake ninja clang pkg-config nasm lld
+ qt6-base qt6-tools  qt6-declarative-host-tools qt6-shadertools"
+makedepends="qt6-base-devel qt6-declarative-devel qt6-svg-devel
+ qt6-multimedia-devel qt6-webengine-devel qt6-shadertools-devel
+ ffmpeg-devel alsa-lib-devel pipewire-devel openssl-devel
+ webrtc-audio-processing-devel"
+depends="xdg-desktop-portal hicolor-icon-theme"
+short_desc="Unofficial Microsoft Teams desktop client"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="MIT"
+homepage="https://github.com/RandyNorthrup/ost"
+distfiles="https://github.com/RandyNorthrup/ost/archive/refs/tags/v${version}.tar.gz"
+checksum=5b7037734b1f3baa20064cac1ca328d66ff2abfa815d69132503a83467e7c373
+nocross=yes
+
+export CARGO_BUILD_JOBS=2
+export CMAKE_BUILD_PARALLEL_LEVEL=2
+export CARGO_PROFILE_RELEASE_LTO=false
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+export CARGO_PROFILE_RELEASE_DEBUG=0
+export CARGO_INCREMENTAL=0
+
+do_install() {
+	local _target="target/${RUST_TARGET}/release"
+	local _appid="io.github.RandyNorthrup.ost"
+
+	vbin ${_target}/ost-desktop
+	vbin ${_target}/teams-cli
+
+	local _desktop=$(find desktop -type f -name "${_appid}.desktop" -print -quit)
+	local _icon=$(find desktop -type f -name "${_appid}.png" -print -quit)
+	local _metainfo=$(find desktop -type f -name "${_appid}.metainfo.xml" -print -quit)
+
+	vinstall "${_desktop}" 644 usr/share/applications
+	vinstall "${_icon}" 644 usr/share/icons/hicolor/256x256/apps
+	vinstall "${_metainfo}" 644 usr/share/metainfo
+
+	vlicense LICENSE
+}
+
+teams-cli_package() {
+	short_desc="Unofficial Microsoft Teams terminal client"
+	depends=""
+	pkg_install() {
+		vmove usr/bin/teams-cli
+	}
+}

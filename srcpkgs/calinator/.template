@@ -1,0 +1,20 @@
+# Template file for 'calinator'
+pkgname=calinator
+version=${VERSION}
+revision=1
+build_style=cargo
+hostmakedepends="pkg-config clang"
+makedepends="sqlite-devel"
+short_desc="Modern terminal calendar with two-way sync"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="MIT"
+homepage="https://github.com/smanookian/calinator"
+distfiles="https://github.com/smanookian/calinator/archive/v${version}.tar.gz"
+checksum=${SHA256}
+
+post_install() {
+	vinstall ${FILESDIR}/calinator.desktop 644 usr/share/applications
+	vinstall ${FILESDIR}/calinator.svg 644 usr/share/icons/hicolor/scalable/apps
+	vlicense LICENSE
+	vdoc README.md
+}

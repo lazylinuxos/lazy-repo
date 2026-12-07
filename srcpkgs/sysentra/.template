@@ -28,6 +28,9 @@ do_install() {
 	vinstall packaging/dbus/io.github.nerdyslacker.Sysentra.System1.service 644 usr/share/dbus-1/system-services
 	vinstall packaging/polkit/io.github.nerdyslacker.sysentra.policy 644 usr/share/polkit-1/actions
 	vinstall packaging/linux/io.github.nerdyslacker.Sysentra.desktop 644 usr/share/applications
+	vinstall packaging/linux/io.github.nerdyslacker.Sysentra.metainfo.xml 644 usr/share/metainfo	
 	vinstall assets/sysentra.png 644 usr/share/icons/hicolor/scalable/apps sysentra.png
+	vman packaging/man/sysentra.1
 	vlicense LICENSE
+	vsv sysentra-driver-recovery
 }
