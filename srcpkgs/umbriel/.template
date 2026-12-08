@@ -1,8 +1,7 @@
-# Template file for 'umbriel-git'
-pkgname=umbriel-git
-version=r1618.56b6760
+# Template file for 'umbriel'
+pkgname=umbriel
+version=${VERSION}
 revision=1
-_gitrev="${version##*.}"
 build_style=meson
 configure_args="-Db_ndebug=true -Dtests=disabled -Dharness=disabled"
 hostmakedepends="pkg-config ninja wayland-devel"
@@ -16,8 +15,10 @@ short_desc="Wayland compositor with scrolling, dwindle and master layouts"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/umbriel"
-distfiles="https://github.com/noctalia-dev/umbriel/archive/${_gitrev}.tar.gz"
-checksum=6bb78c0656d40412e83f079b6ccca64dcb4b79636b6c26e53081be4ae744a011
+distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/tags/v${version}.tar.gz"
+checksum=${SHA256}
+conflicts="umbriel-git>=0"
+replaces="umbriel-git>=0"
 
 pre_configure() {
 	# Disable automatic dependency downloads in Meson.

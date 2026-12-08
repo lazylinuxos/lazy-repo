@@ -1,0 +1,23 @@
+# Template file for 'xdg-desktop-portal-umbriel'
+pkgname=xdg-desktop-portal-umbriel
+version=${VERSION}
+revision=1
+build_style=meson
+configure_args="-Db_ndebug=true -Dpicker=true"
+hostmakedepends="pkg-config ninja wayland-protocols dbus"
+makedepends="cairo-devel gtk4-devel libdrm-devel pipewire-devel
+ MesaLib-devel sdbus-c++-devel tomlplusplus-devel wayland-devel
+ libei-devel json-c++ stb"
+depends="xdg-desktop-portal"
+short_desc="xdg-desktop-portal backend for the Umbriel compositor"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="MIT"
+homepage="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
+distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/refs/tags/v${version}.tar.gz"
+checksum=${SHA256}
+conflicts="xdg-desktop-portal-umbriel-git>=0"
+replaces="xdg-desktop-portal-umbriel-git>=0"
+
+post_install() {
+	vlicense LICENSE
+}

@@ -1,0 +1,30 @@
+# Template file for 'umbriel'
+pkgname=umbriel
+version=1.0.0
+revision=1
+build_style=meson
+configure_args="-Db_ndebug=true -Dtests=disabled -Dharness=disabled"
+hostmakedepends="pkg-config ninja wayland-devel"
+makedepends="cairo-devel jemalloc-devel lcms2-devel libdrm-devel
+ libdisplay-info-devel libei-devel libglvnd-devel libinput-devel
+ libxcb-devel libxkbcommon-devel MesaLib-devel pango-devel
+ pixman-devel tomlplusplus-devel wayland-devel wlroots-devel
+ xcb-util-wm-devel json-c++"
+depends="xorg-server-xwayland"
+short_desc="Wayland compositor with scrolling, dwindle and master layouts"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="MIT"
+homepage="https://github.com/noctalia-dev/umbriel"
+distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/tags/v${version}.tar.gz"
+checksum=d10ef32170a990f06137e2b6854f7990cacb3416b5141367c66a8478fa274e05
+conflicts="umbriel-git>=0"
+replaces="umbriel-git>=0"
+
+pre_configure() {
+	# Disable automatic dependency downloads in Meson.
+	export MESON_WRAP_MODE=nodownload
+}
+
+post_install() {
+	vlicense LICENSE
+}
