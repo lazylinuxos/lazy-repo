@@ -1,6 +1,6 @@
 # Template file for 'crabber'
 pkgname=crabber
-version=0.9.7
+version=0.9.8
 revision=1
 build_style=cargo
 build_helper="rust"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/auf-gg/crabber"
 distfiles="https://github.com/auf-gg/crabber/archive/refs/tags/v${version}.tar.gz"
-checksum=c90ab2a79eea85c9483c5743634b21e37ea84584aa44a2e57db75ae395c9dd04
+checksum=0a8e4e2cacc75eb912043f10eb8a9fc53fa03622ceb657e5ef69cd6a3b0bc5bb
 
 do_install() {
  vbin target/${RUST_TARGET}/release/crabber
