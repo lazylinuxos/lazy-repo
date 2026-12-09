@@ -1,9 +1,9 @@
 # Template file for 'konform-browser-bin'
 pkgname=konform-browser-bin
 _pkgname=konform-browser
-version=153.8.0.100
+version=153.9.0.100
 revision=1
-_version=153.8.0-100
+_version=153.9.0-100
 archs="x86_64"
 build_style="fetch"
 short_desc="Firefox ESR fork with increased security, privacy, and customizability"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MPL-2.0"
 homepage="https://konform-browser.codeberg.page"
 distfiles="https://codeberg.org/api/packages/konform-browser/generic/konform-browser/${_version}/${_pkgname}-${_version}-linux-x86_64-deb.deb"
-checksum=213d59f897413965761a090713d7cf7c145e97458600415732cdf10aeb0930f7
+checksum=1f503b7db54d96a3170c5c798c83d3823b5b8e285637a12c7edefb5aa11a3a16
 replaces="konform-browser>=0"
 
 do_install() {

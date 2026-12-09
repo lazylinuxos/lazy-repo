@@ -1,6 +1,6 @@
 # Template file for 'passenger-ide-bin'
 pkgname=passenger-ide-bin
-version=0.5.1
+version=0.5.2
 revision=1
 depends="fontconfig libX11 libICE libSM"
 short_desc="Open-source IDE for C# and .NET"
@@ -8,7 +8,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://passenger-ide.net"
 distfiles="https://github.com/Zaneris/passenger/releases/download/v${version}/Passenger-linux-x64.tar.gz"
-checksum=c964a2c3e99873831a9f0cb2130c4e225d56d87bcf6d085e34ccf65d4b68deb1
+checksum=411b9d832dd0279956a7ef6268701eccd8148110d427bb7039fc70471f6b3b95
 noverifyrdeps=yes
 noshlibprovides=yes
 

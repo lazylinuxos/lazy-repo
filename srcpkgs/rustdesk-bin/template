@@ -1,6 +1,6 @@
 # Template file for 'rustdesk-bin'
 pkgname=rustdesk-bin
-version=1.5.4
+version=1.5.5
 revision=1
 archs="x86_64"
 hostmakedepends="rpmextract"
@@ -12,7 +12,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="AGPL-3.0-only"
 homepage="https://github.com/rustdesk/rustdesk"
 distfiles="https://github.com/rustdesk/rustdesk/releases/download/${version}/rustdesk-${version}-0.x86_64.rpm"
-checksum="d7f5cd64cd41b35c2b5978aab4f732399d1279b365cec4b1d6e8bf78fff7be14"
+checksum="0173b9749837c4a8cd6cf76de70788702d190189fbbb14b88cdcaf9ab3a5ca0e"
 nostrip=yes
 nodebug=yes
 noverifyrdeps=yes

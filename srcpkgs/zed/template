@@ -1,6 +1,6 @@
 # Template file for 'zed'
 pkgname=zed
-version=1.31.0
+version=1.32.0
 revision=1
 build_style=cargo
 build_helper=rust
@@ -14,18 +14,10 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later OR Apache-2.0"
 homepage="https://zed.dev"
 distfiles="https://github.com/zed-industries/zed/archive/refs/tags/v${version}.tar.gz"
-checksum=bfd69ae45979f0f0855a83e70e2ab2c6a6c58c7ea465e231b4d2fcd75e291432
+checksum=e011acdfa4f10180e0b06c5de4e10da30da773d58d13dc27a8da97e723935bcb
 conflicts="zed-bin>=0"
 replaces="zed-bin>=0"
 _appid=dev.zed.Zed
-
-export CARGO_PROFILE_RELEASE_LTO=false
-export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=32
-export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
-export CARGO_PROFILE_RELEASE_DEBUG=0
-export CARGO_PROFILE_RELEASE_INCREMENTAL=false
-export CARGO_BUILD_JOBS=1
-export CMAKE_BUILD_PARALLEL_LEVEL=1
 
 pre_build() {
 	cargo fetch --locked --target "$(rustc --print host-tuple)"
