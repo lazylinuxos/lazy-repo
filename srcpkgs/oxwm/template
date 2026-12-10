@@ -1,6 +1,6 @@
 # Template file for 'oxwm'
 pkgname=oxwm
-version=0.13.0
+version=0.14.0
 revision=1
 build_style=zig-build
 hostmakedepends="pkg-config"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://ox-docs.vercel.app/"
 distfiles="https://github.com/tonybanters/oxwm/archive/refs/tags/v${version}.tar.gz"
-checksum=6d0f6fbb438f21b79e6ffd77122085c18c528c4b4a90437b901d8cc3c62ab639
+checksum=81efd818371126ee851d5b015f64748a2af2b417e775dd8cbc5a8d4aeda50676
 nopie=yes
 
 _include_cflags="-I/usr/include/freetype2"
