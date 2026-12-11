@@ -1,14 +1,13 @@
 # Template file for 'lazy-base-files'
 pkgname=lazy-base-files
 version=0.146
-revision=4
+revision=5
 bootstrap=yes
 depends="xbps-triggers"
 short_desc="LazyLinux base system files"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="Public Domain"
 homepage="https://lazylinuxos.github.io"
-conflicts="base-files<=1.0"
 conf_files="
 	/etc/inputrc
 	/etc/profile
@@ -27,8 +26,8 @@ conf_files="
 	/etc/fstab
 	/etc/crypttab
 	/etc/nsswitch.conf"
-
-replaces="base-directories>=0"
+conflicts="base-files>=0"
+replaces="base-directories>=0 base-files>=0"
 # New system groups
 system_groups="kvm:24 plugdev:26 usbmon:27 sgx:28"
 
