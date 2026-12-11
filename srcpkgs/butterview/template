@@ -1,6 +1,6 @@
 # Template file for 'butterview'
 pkgname=butterview
-version=0.5.1
+version=0.6.0
 revision=1
 hostmakedepends="zig16 pkg-config librsvg"
 makedepends="SDL3-devel SDL3_image-devel SDL3_ttf-devel
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://justaguy.dev/drew/butterview"
 distfiles="https://justaguy.dev/drew/butterview/archive/v${version}.tar.gz"
-checksum=4c67a7c5abbbec7fb613976c1c9afcfc502fa554780ccb4bc3fd6eda813c49ed
+checksum=de8cb2adb99e43ed56d53659eb324de539d838d55bba4c0d700428438da6c91c
 
 do_build() {
     zig build -Doptimize=ReleaseSafe -Dversion="${version}" 
