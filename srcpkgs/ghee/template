@@ -1,15 +1,15 @@
 # Template file for 'ghee'
 pkgname=ghee
-version=0.1.6
+version=0.2.0
 revision=1
-hostmakedepends="zig16"
+hostmakedepends="zig"
 depends="git openssh"
 short_desc="Git TUI over every repository in a folder"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-2.0-or-later"
 homepage="https://justaguy.dev/drew/ghee"
 distfiles="https://justaguy.dev/drew/ghee/archive/v${version}.tar.gz"
-checksum=eb340c27334986e87f72386f15f2b059bfc8c3d41dcaf8d31a6cc2ddd673fce5
+checksum=b61e3fbba31e48801e107c510f8c7a30cc0eb21cdcc6f48467af27d0a2563c12
 
 do_build() {
     zig build -Doptimize=ReleaseSafe -Dcpu=baseline \

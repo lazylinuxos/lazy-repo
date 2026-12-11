@@ -2,7 +2,7 @@
 pkgname=ghee
 version=${VERSION}
 revision=1
-hostmakedepends="zig16"
+hostmakedepends="zig"
 depends="git openssh"
 short_desc="Git TUI over every repository in a folder"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
