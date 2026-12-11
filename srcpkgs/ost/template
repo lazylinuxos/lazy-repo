@@ -10,7 +10,7 @@ hostmakedepends="cmake ninja clang pkg-config nasm lld
  qt6-base qt6-tools  qt6-declarative-host-tools qt6-shadertools"
 makedepends="qt6-base-devel qt6-declarative-devel qt6-svg-devel
  qt6-multimedia-devel qt6-webengine-devel qt6-shadertools-devel
- ffmpeg-devel alsa-lib-devel pipewire-devel openssl-devel
+ ffmpeg6-devel alsa-lib-devel pipewire-devel openssl-devel
  webrtc-audio-processing-devel"
 depends="xdg-desktop-portal hicolor-icon-theme"
 short_desc="Unofficial Microsoft Teams desktop client"
