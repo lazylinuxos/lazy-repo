@@ -103,9 +103,3 @@ do_install() {
 	vinstall ${FILESDIR}/os-release 644 /usr/lib/
 	ln -s ../usr/lib/os-release ${DESTDIR}/etc/os-release
 }
-
-base-files_package() {
-
-	depends="${sourcepkg}>=${version}_${revision}"
-	short_desc+=" - transitional dummy package"
-}
