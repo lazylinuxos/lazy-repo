@@ -1,6 +1,6 @@
 # Template file for 'nare'
 pkgname=nare
-version=0.10.0
+version=0.10.1
 revision=1
 build_style=gnu-makefile
 make_build_target="release"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="BSD-2-Clause"
 homepage="https://github.com/nerdyslacker/nare"
 distfiles="https://github.com/nerdyslacker/nare/archive/refs/tags/v${version}.tar.gz"
-checksum=ab5da1484b9f23fe67fa9b07b1f921593aa95ea73405e26b4fc3bf7dedc70c7c
+checksum=4c657903acfdce4e299393e4e9c65444772e80c143d68d2455237f8bbe0e854e
 conf_files="/etc/nare/nare.conf"
 
 post_install() {

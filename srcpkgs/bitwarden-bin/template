@@ -1,7 +1,7 @@
 # Template file for 'bitwarden-bin'
 pkgname=bitwarden-bin
 _pkgname=bitwarden
-version=2026.11.0
+version=2026.11.1
 revision=1
 hostmakedepends="tar xz"
 short_desc="Bitwarden desktop client"
@@ -9,7 +9,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://bitwarden.com"
 distfiles="https://github.com/bitwarden/clients/releases/download/desktop-v${version}/oss-Bitwarden-${version}-amd64.deb"
-checksum=ab9e0fda0fed3787517c1919966271831f888cfbee711adeaf3e1afb57eb4a8f
+checksum=88702df2638fd9f2c63790f54a257cec3e28ce12896f3803a4321837fb1a024e
 noverifyrdeps=yes
 noshlibprovides=yes
 
