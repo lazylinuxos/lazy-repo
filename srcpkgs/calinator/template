@@ -1,6 +1,6 @@
 # Template file for 'calinator'
 pkgname=calinator
-version=0.2.4
+version=0.2.5
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config clang"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/smanookian/calinator"
 distfiles="https://github.com/smanookian/calinator/archive/v${version}.tar.gz"
-checksum=3db3c22e819fb23c0199ed2e40c8eb92823b4ce6dc8375b3cea69d59acf74efe
+checksum=5f4a89aaaaf3b684d570deba710f47e101588c29f32c94c8168f6b1a050cd14e
 
 post_install() {
 	vinstall ${FILESDIR}/calinator.desktop 644 usr/share/applications
