@@ -1,6 +1,6 @@
 # Template file for 'fluxcast'
 pkgname=fluxcast
-version=0.3.1
+version=0.3.2
 revision=1
 depends="dnsmasq ffmpeg glib gstreamer1-pipewire gst-plugins-bad1 gst-plugins-base1
  gst-plugins-good1 gst-plugins-ugly1 gst1-python3 gstreamer1 iw libayatana-appindicator
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/IlyaP358/fluxcast"
 distfiles="https://github.com/IlyaP358/fluxcast/archive/refs/tags/v${version}.tar.gz"
-checksum=5ba9adc48b6ab53ebf903a24319a1d756d41860c97e382063996b06334825960
+checksum=9396a4845445c166d92a1552d6b7f330452f5e4f6b65825c37995481732780be
 
 do_install() {
 	FLUXCAST_VERSION="$version" \

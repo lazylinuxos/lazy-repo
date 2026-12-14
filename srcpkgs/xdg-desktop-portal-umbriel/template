@@ -1,6 +1,6 @@
 # Template file for 'xdg-desktop-portal-umbriel'
 pkgname=xdg-desktop-portal-umbriel
-version=1.0.0
+version=1.1.0
 revision=1
 build_style=meson
 configure_args="-Db_ndebug=true -Dpicker=true"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
 distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/refs/tags/v${version}.tar.gz"
-checksum=c0ed592a943da0d97f7f018dccb167138bcfcc277a28fac5f499cb48721c8877
+checksum=931feba6639a48db81dead93861be5c0213dc373b9de1a27537c5f8c3338471e
 conflicts="xdg-desktop-portal-umbriel-git>=0"
 replaces="xdg-desktop-portal-umbriel-git>=0"
 

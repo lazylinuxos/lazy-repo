@@ -1,6 +1,6 @@
 # Template file for 'luciole'
 pkgname=luciole
-version=1.1.0
+version=1.2.0
 revision=1
 build_style=meson
 configure_args="-Db_ndebug=true -Dbuild_revision=${_gitrev}
@@ -18,7 +18,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/luciole"
 distfiles="https://github.com/noctalia-dev/luciole/archive/refs/tags/v${version}.tar.gz"
-checksum=cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
+checksum=129c5b0073b920964cb254d49a4f365b8891a1c38d558cb1e902275323160e08
 conflicts="luciole-git>=0"
 replaces="luciole-git>=0"
 
