@@ -1,6 +1,6 @@
 # Template file for 'kimun-notes'
 pkgname=kimun-notes
-version=0.26.2
+version=0.27.0
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/nico2sh/kimun"
 distfiles="https://github.com/nico2sh/kimun/archive/refs/tags/kimun-notes-v${version}.tar.gz"
-checksum=d89b95de661c8f2cb01be73d184e830dfa3f393f5d7ce8bf8a6ae44e1a928ad4
+checksum=d4b87e95e97d1cda1cb9d5ed5f128d355b5ce7221ca8c40e8fb6f7ea4fe8ab4f
 
 do_install() {
 	vbin target/${RUST_TARGET}/release/kimun
