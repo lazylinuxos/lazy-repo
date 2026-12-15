@@ -1,0 +1,23 @@
+# Template file for 'lazy-oxwm'
+pkgname=lazy-oxwm
+version=2026.12.15
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+depends="NetworkManager Thunar acpid alsa-pipewire dbus elogind
+ gnome-icon-theme-xfce gvfs gvfs-afc gvfs-mtp gvfs-smb
+ lazy-catppuccin-tela-mix lightdm lightdm-gtk-greeter
+ lightdm-gtk-greeter-settings lxqt-policykit oxwm papirus-icon-theme
+ pipewire polkit power-profiles-daemon qt5ct qt6ct thunar-archive-plugin
+ thunar-media-tags-plugin thunar-shares-plugin thunar-volman udisks2
+ wireplumber xlibre xlibre-repo"
+short_desc="LazyLinux OXWM desktop profile"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+conflicts="lazy-mango-dms>=0 lazy-skarwm-anush>=0 lazy-sonicde>=0
+ lazy-umbriel-noctalia>=0 lazy-xfce>=0"
+
+do_install() {
+	vcopy "${FILESDIR}/rootfs/*" /
+}
