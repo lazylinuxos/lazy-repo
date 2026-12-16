@@ -1,6 +1,6 @@
 # Template file for 'deltachat-rpc-server'
 pkgname=deltachat-rpc-server
-version=2.69.0
+version=2.70.0
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config sqlcipher-devel openssl-devel"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MPL-2.0"
 homepage="https://github.com/chatmail/core/tree/main/deltachat-rpc-server"
 distfiles="https://github.com/chatmail/core/archive/refs/tags/v${version}.tar.gz"
-checksum=35adeea65de8bd2815b3ce4c217e48bb5bb2653e3f054deaee5b321f783b6faa
+checksum=103b053ecbaa984e1ce3d47cee4c2a6b564792e96738a6fc835467c67c7f7173
 
 do_build() {
 	CFLAGS="${CFLAGS} -ffat-lto-objects"
