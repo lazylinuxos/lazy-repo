@@ -1,0 +1,6 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = "env LIBSEAT_BACKEND=logind DMS_VOID=1 dms-greeter --command mango -C /etc/greetd/mango.conf --cache-dir /var/cache/dms-greeter"
+user = "_greeter"
