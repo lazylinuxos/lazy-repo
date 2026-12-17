@@ -1,6 +1,6 @@
 # Template file for 'lazy-umbriel-noctalia'
 pkgname=lazy-umbriel-noctalia
-version=2026.12.17
+version=2026.12.18
 revision=1
 archs="x86_64"
 create_wrksrc=yes

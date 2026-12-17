@@ -1,6 +1,6 @@
 # Template file for 'lazy-xfce'
 pkgname=lazy-xfce
-version=2026.12.15
+version=2026.12.18
 revision=1
 archs="x86_64"
 create_wrksrc=yes
