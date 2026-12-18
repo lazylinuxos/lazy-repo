@@ -1,6 +1,6 @@
 # Template file for 'dfiles'
 pkgname=dfiles
-version=2.2.0
+version=2.2.1
 revision=1
 build_style=go
 build_wrksrc="core"
@@ -16,7 +16,7 @@ license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-files"
 changelog="https://github.com/duxlabs-dev/dux-files/releases"
 distfiles="https://github.com/duxlabs-dev/dux-files/releases/download/v${version}/dfiles-${version}.tar.gz"
-checksum=2d509c95230d038791e1bbc8581680f143672969f9fa82206c2d9664111ac901
+checksum=f57113cb4b66f1acc6dd985a0887ca128c33f62a01f5f48c9d67bbf559475cd5
 
 pre_build() {
 	make sync-shell

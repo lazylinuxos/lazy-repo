@@ -1,6 +1,6 @@
 # Template file for 'faugus-launcher'
 pkgname=faugus-launcher
-version=2.6.5
+version=2.6.6
 revision=1
 build_style=meson
 hostmakedepends="gettext"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/Faugus/faugus-launcher"
 distfiles="https://github.com/Faugus/${pkgname}/archive/refs/tags/${version}.tar.gz"
-checksum=6f594c98f23f95166a8c1bb3c28be7908fa414daa4b2727ff05563407a1548a9
+checksum=f8bc864a54d52475def62419d6dc7509c0808d32a936878852dc0c44d2f7d939
 
 post_install() {
 	vlicense LICENSE
