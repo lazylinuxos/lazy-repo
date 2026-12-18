@@ -1,6 +1,6 @@
 # Template file for 'leaf'
 pkgname=leaf
-version=1.29.3
+version=1.29.4
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/RivoLink/leaf"
 distfiles="https://github.com/RivoLink/leaf/archive/refs/tags/${version}.tar.gz"
-checksum=6d7343042c072f0065d4357666aa3530a3fce03d79cea7378fe20e816e2b5240
+checksum=b212851d2c1e7528bf7d4ea03ddf8e16dea1530e485e35512dcf66ab35bf8c8f
 
 post_install() {
 	vdoc README.md

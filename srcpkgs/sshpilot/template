@@ -1,6 +1,6 @@
 # Template file for 'sshpilot'
 pkgname=sshpilot
-version=6.6.1
+version=6.6.2
 revision=1
 build_style=meson
 hostmakedepends="blueprint-compiler desktop-file-utils gtk-update-icon-cache
@@ -13,5 +13,5 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/mfat/sshpilot"
 distfiles="https://github.com/mfat/sshpilot/archive/refs/tags/v${version}.tar.gz"
-checksum=0ad66b6d1290efc4c39afe9b61d77a43db0e49ae3062f16fc8e635f2b58ca336
+checksum=33459f49e75f9fbcfc4d1238a5dec49c8e8db09f1cb62fd5b691dca8209992c3
 python_version=3

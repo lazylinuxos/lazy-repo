@@ -1,6 +1,6 @@
 # Template file for 'tauon-bin'
 pkgname=tauon-bin
-version=15.1.1
+version=15.2.0
 revision=1
 depends="python3-pychromecast"
 short_desc="Modern music player"
@@ -8,7 +8,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://tauonmusicbox.rocks"
 distfiles="https://github.com/Taiko2k/Tauon/releases/download/v${version}/TauonMusicBox-linux.tar.zst"
-checksum=e5fc03c7fce579394a3f85777a794a4e9a869c8cae79adb735a53a4ff91036ef
+checksum=6eaa53ea4c67e4dcbfea18d9cf46648cae42d28a11f166a114417a226b82dce7
 nopie=yes
 noverifyrdeps=yes
 noshlibprovides=yes

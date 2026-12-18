@@ -1,6 +1,6 @@
 # Template file for 'dsearch'
 pkgname=dsearch
-version=2.1.1
+version=2.2.0
 revision=1
 build_style=go
 go_import_path="github.com/duxlabs-dev/dux-search"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-search"
 distfiles="https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v${version}.tar.gz"
-checksum=dc325cec0303a87bee0f611308f71840ae9507e7db87cb7cec8b46ae4f0e5cda
+checksum=334040251e0f8282df57f1fd1729c9cb319feba0ba0367a504d6cc199ddadb5f
 
 post_install() {
 	vsv dsearch

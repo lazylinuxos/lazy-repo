@@ -1,6 +1,6 @@
 # Template file for 'dcal'
 pkgname=dcal
-version=2.1.2
+version=2.2.0
 revision=1
 build_style=go
 build_wrksrc="core"
@@ -16,7 +16,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-calendar"
 distfiles="https://github.com/duxlabs-dev/dux-calendar/releases/download/v${version}/dankcalendar-${version}.tar.gz"
-checksum=490daf4f86069c03000f03f2863a9e4a0bd63efb4c23ab104b39c794f053c66e
+checksum=84980b378e0c59ee30188bcdde6ad36a9d137ebb537a862eac8c17b2ee186a8a
 
 pre_build() {
 	make sync-shell
