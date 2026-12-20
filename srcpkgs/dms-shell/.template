@@ -25,7 +25,7 @@ post_install() {
 	vinstall "${wrksrc}/assets/dms-open.desktop" 644 usr/share/applications
 	vinstall "${wrksrc}/assets/dev.duxlabs.shell.desktop" 644 usr/share/applications
 	vinstall "${wrksrc}/assets/dev.duxlabs.shell.notepad.desktop" 644 usr/share/applications
-	vinstall "${wrksrc}/assets/danklogo.svg" 644 usr/share/icons/hicolor/scalable/apps
+	vinstall "${wrksrc}/assets/duxlogo.svg" 644 usr/share/icons/hicolor/scalable/apps
 
 	vmkdir usr/share/quickshell/dms
 	vcopy "${wrksrc}/quickshell/*" usr/share/quickshell/dms
