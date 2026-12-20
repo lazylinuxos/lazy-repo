@@ -2,7 +2,7 @@
 pkgname=butterview
 version=0.6.2
 revision=1
-hostmakedepends="zig16 pkg-config librsvg"
+hostmakedepends="zig pkg-config librsvg"
 makedepends="SDL3-devel SDL3_image-devel SDL3_ttf-devel
  libjpeg-turbo-devel dbus-devel"
 depends="fontconfig wl-clipboard xclip xdg-utils glib"
