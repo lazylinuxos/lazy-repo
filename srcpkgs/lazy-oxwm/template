@@ -1,20 +1,18 @@
 # Template file for 'lazy-oxwm'
 pkgname=lazy-oxwm
 version=2026.12.21
-revision=1
+revision=2
 archs="x86_64"
 create_wrksrc=yes
-depends="NetworkManager Thunar acpid alsa-pipewire dbus elogind
- gnome-icon-theme-xfce gvfs gvfs-afc gvfs-mtp gvfs-smb
- lazy-catppuccin-tela-mix lightdm lightdm-gtk-greeter
- lightdm-gtk-greeter-settings lxqt-policykit oxwm papirus-icon-theme
- pipewire polkit power-profiles-daemon qt5ct qt6ct thunar-archive-plugin
- thunar-media-tags-plugin thunar-shares-plugin thunar-volman udisks2
- wireplumber xlibre xlibre-repo"
+depends="NetworkManager Thunar acpid alsa-pipewire dbus elogind gnome-icon-theme-xfce gvfs gvfs-afc gvfs-mtp gvfs-smb lazy-catppuccin-tela-mix lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings lxqt-policykit oxwm papirus-icon-theme pipewire polkit power-profiles-daemon qt5ct qt6ct thunar-archive-plugin thunar-media-tags-plugin thunar-shares-plugin thunar-volman udisks2 wireplumber xlibre xlibre-repo lazy-common-config lazy-wallpapers"
 short_desc="LazyLinux OXWM desktop profile"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+conf_files="
+ /etc/lightdm/lightdm-gtk-greeter.conf.d/50-lazylinux.conf
+ /etc/lightdm/lightdm.conf.d/50-lazylinux-session.conf
+ /etc/profile.d/lazy-env.sh"
 conflicts="lazy-mango-dms>=0 lazy-skarwm-anush>=0 lazy-sonicde>=0
  lazy-umbriel-noctalia>=0 lazy-xfce>=0"
 

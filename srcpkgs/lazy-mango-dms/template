@@ -1,16 +1,10 @@
 # Template file for 'lazy-mango-dms'
 pkgname=lazy-mango-dms
 version=2026.12.18
-revision=1
+revision=2
 archs="x86_64"
 create_wrksrc=yes
-depends="mangowc quickshell dms-shell dms-greeter dfiles dcal dgop dsearch
- kitty ImageMagick NetworkManager alsa-pipewire cliphist dbus elogind
- libayatana-appindicator libayatana-indicator mate-polkit matugen mesa-dri
- nerd-fonts-symbols-ttf papirus-icon-theme pipewire polkit power-profiles-daemon
- qt5-graphicaleffects qt5-quickcontrols2 qt5-wayland qt5ct qt6-declarative
- qt6-svg qt6-wayland qt6ct wireplumber xdg-desktop-portal xdg-desktop-portal-wlr
- xdg-utils xf86-input-synaptics xinit xorg xorg-server"
+depends="mangowc quickshell dms-shell dms-greeter dfiles dcal dgop dsearch ImageMagick NetworkManager alsa-pipewire cliphist dbus elogind libayatana-appindicator libayatana-indicator mate-polkit matugen mesa-dri nerd-fonts-symbols-ttf papirus-icon-theme pipewire polkit power-profiles-daemon qt5-graphicaleffects qt5-quickcontrols2 qt5-wayland qt5ct qt6-declarative qt6-svg qt6-wayland qt6ct wireplumber xdg-desktop-portal xdg-desktop-portal-wlr xdg-utils xf86-input-synaptics xinit xorg xorg-server lazy-common-config lazy-wallpapers"
 short_desc="LazyLinux Mango DMS desktop profile"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"

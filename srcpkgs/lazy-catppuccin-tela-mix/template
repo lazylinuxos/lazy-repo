@@ -1,7 +1,7 @@
 # Template file for 'lazy-catppuccin-tela-mix'
 pkgname=lazy-catppuccin-tela-mix
 version=0.0.1
-revision=1
+revision=2
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="tar"
@@ -16,8 +16,6 @@ do_install() {
 	# Install the files
 	vmkdir /usr/share/themes
 	vmkdir /usr/share/icons
-	vmkdir /usr/share/backgrounds
 	vcopy ${pkgname}-${version}/themes/* /usr/share/themes
 	vcopy ${pkgname}-${version}/icons/* /usr/share/icons
-	vcopy ${pkgname}-${version}/wallpapers/* /usr/share/backgrounds
 }

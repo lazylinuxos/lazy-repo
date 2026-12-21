@@ -1,15 +1,10 @@
 # Template file for 'lazy-umbriel-noctalia'
 pkgname=lazy-umbriel-noctalia
 version=2026.12.18
-revision=1
+revision=2
 archs="x86_64"
 create_wrksrc=yes
-depends="umbriel luciole noctalia noctalia-greeter xdg-desktop-portal-umbriel
- xdg-desktop-portal ImageMagick NetworkManager alsa-pipewire cliphist dbus
- elogind libayatana-appindicator libayatana-indicator mate-polkit matugen
- mesa-dri nerd-fonts-symbols-ttf papirus-icon-theme pipewire polkit kitty
- power-profiles-daemon qt5-graphicaleffects qt5-quickcontrols2 qt5-wayland
- qt5ct qt6-declarative qt6-svg qt6-wayland qt6ct wireplumber xdg-utils"
+depends="umbriel luciole noctalia noctalia-greeter xdg-desktop-portal-umbriel xdg-desktop-portal ImageMagick NetworkManager alsa-pipewire cliphist dbus elogind libayatana-appindicator libayatana-indicator mate-polkit matugen mesa-dri nerd-fonts-symbols-ttf papirus-icon-theme pipewire polkit power-profiles-daemon qt5-graphicaleffects qt5-quickcontrols2 qt5-wayland qt5ct qt6-declarative qt6-svg qt6-wayland qt6ct wireplumber xdg-utils lazy-common-config lazy-wallpapers"
 short_desc="LazyLinux Umbriel Noctalia desktop profile"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"

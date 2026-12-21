@@ -1,0 +1,14 @@
+# Template file for 'lazy-wallpapers'
+pkgname=lazy-wallpapers
+version=2026.12.21
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+short_desc="Shared wallpapers and artwork for LazyLinux desktop profiles"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+
+do_install() {
+	vcopy "${FILESDIR}/rootfs/*" /
+}

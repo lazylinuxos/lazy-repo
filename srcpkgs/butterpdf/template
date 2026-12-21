@@ -1,0 +1,26 @@
+# Template file for 'butterpdf'
+pkgname=butterpdf
+version=0.3.0
+revision=1
+hostmakedepends="zig pkg-config librsvg ImageMagick"
+makedepends="SDL3-devel SDL3_ttf-devel fontconfig-devel
+ cairo-devel glib-devel poppler-glib-devel libqpdf-devel"
+depends="xdg-utils cups qpdf"
+short_desc="Small PDF viewer that highlights, redacts and rearranges pages"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://justaguy.dev/drew/butterpdf"
+distfiles="https://justaguy.dev/drew/butterpdf/archive/v${version}.tar.gz"
+checksum=69fe02db14144c8805545efb8f58aa8d44a77c118be1e8d5ebee37436f163c09
+
+do_build() {
+    zig build -Doptimize=ReleaseSafe -Dversion="${version}" 
+}
+
+do_install() {
+    vbin zig-out/bin/butterpdf
+    vinstall data/butterpdf.desktop 644 usr/share/applications
+    vinstall data/butterpdf.svg 644 usr/share/icons/hicolor/scalable/apps
+    vman data/butterpdf.1
+    vdoc README.md
+}
