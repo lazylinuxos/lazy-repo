@@ -1,6 +1,6 @@
 # Template file for 'musinator'
 pkgname=musinator
-version=0.1.18
+version=0.1.19
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config clang"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/smanookian/musinator"
 distfiles="https://github.com/smanookian/musinator/archive/v${version}.tar.gz"
-checksum=765a109d74cd38d2744ca86c1e5dccf57fb0c8f6226325d3e3aebf815e73aaca
+checksum=554553ffe963512132fd842327d1b75fb3d634f10f0d9e1b3e99420d73e4694f
 
 post_install() {
 	vinstall ${FILESDIR}/musinator.desktop 644 usr/share/applications
