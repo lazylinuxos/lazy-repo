@@ -57,18 +57,6 @@
 	<text-files/>
 </action>
 <action>
-	<icon>code-context</icon>
-	<name>Open in Zed</name>
-	<submenu></submenu>
-	<unique-id>1674585917141495-1</unique-id>
-	<command>zed %f</command>
-	<description></description>
-	<range>*</range>
-	<patterns>*</patterns>
-	<directories/>
-	<text-files/>
-</action>
-<action>
 	<icon>com.github.artemanufrij.hashit</icon>
 	<name>Copy sha256sum</name>
 	<submenu></submenu>

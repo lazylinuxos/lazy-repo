@@ -8,5 +8,5 @@ onlyDisplayVisible=true
 noWindowsListIfSingle=false
 indicatorColor=rgb(97,97,97)
 inactiveColor=rgb(138,138,138)
-pinned=/usr/share/applications/io.github.cboxdoerfer.FSearch.desktop;/usr/share/applications/thunar.desktop;/usr/share/applications/kitty.desktop;/usr/share/applications/zed.desktop;/usr/share/applications/zen-browser.desktop;/usr/share/applications/brave-browser.desktop;
+pinned=/usr/share/applications/io.github.cboxdoerfer.FSearch.desktop;/usr/share/applications/thunar.desktop;/usr/share/applications/kitty.desktop;/usr/share/applications/brave-origin.desktop;
 keyComboActive=true
