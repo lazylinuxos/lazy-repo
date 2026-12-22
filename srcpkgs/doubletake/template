@@ -1,0 +1,45 @@
+# Template file for 'doubletake'
+pkgname=doubletake
+version=0.7.0
+revision=1
+build_style=gnu-makefile
+hostmakedepends="go pkg-config"
+makedepends="glib-devel gstreamer1-devel gst-plugins-base1-devel fdk-aac-devel"
+depends="gst-plugins-good1 gst-plugins-bad1 gst-plugins-ugly1 gst-libav libpulseaudio"
+short_desc="AirPlay mirroring sender for Linux"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="LGPL-3.0-or-later"
+homepage="https://github.com/omarroth/doubletake"
+distfiles="https://github.com/omarroth/doubletake/archive/refs/tags/v${version}.tar.gz"
+checksum=70d98c7ee0f5a57351dd2207fc76db27a89db159dbb34f5ab337b4788409382d
+
+do_build() {
+	export CGO_CPPFLAGS="${CPPFLAGS}"
+	export CGO_CFLAGS="${CFLAGS}"
+	export CGO_CXXFLAGS="${CXXFLAGS}"
+	export CGO_LDFLAGS="${LDFLAGS}"
+	export GOPATH="${wrksrc}/gopath"
+	export GOFLAGS="-buildmode=pie -buildvcs=false -trimpath -mod=readonly -modcacherw"
+
+	make VERSION="v${version}" all
+}
+
+do_install() {
+	make DESTDIR="${DESTDIR}" PREFIX=/usr \
+		LICENSEDIR="/usr/share/licenses/${pkgname}" \
+		install-prebuilt
+}
+
+post_install() {
+	vsv doubletake
+	vdoc "${FILESDIR}/README.voidlinux"
+}
+
+doubletake-plasmoid_package() {
+	depends="doubletake plasma-workspace"
+	short_desc="Plasma 6 widget for DoubleTake AirPlay mirroring"
+	pkg_install() {
+		vmkdir /usr/share/plasma/plasmoids/org.doubletake.plasmoid
+		vcopy plasmoid/* /usr/share/plasma/plasmoids/org.doubletake.plasmoid/
+	}
+}

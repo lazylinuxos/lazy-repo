@@ -1,0 +1,50 @@
+# Template file for 'doubletake-ui'
+pkgname=doubletake-ui
+version=0.7.9
+revision=1
+build_style=gnu-makefile
+hostmakedepends="go pkg-config gobject-introspection"
+makedepends="gtk4-devel"
+depends="gstreamer1 gst-plugins-base1 gst-plugins-good1
+ gst-plugins-bad1 gst-plugins-ugly1 gst-libav libpulseaudio"
+short_desc="GTK4 AirPlay and Miracast screen mirroring application"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="LGPL-3.0-or-later"
+homepage="https://github.com/ValentinHerrmann/doubletake-ui"
+distfiles="https://github.com/ValentinHerrmann/doubletake-ui/archive/refs/tags/v${version}.tar.gz"
+checksum=8f0d4bb2600b0dca4cdd68fe4b12976d0172b787a8823bc799da90cad65165e9
+conflicts="doubletake"
+
+do_build() {
+	export CGO_CPPFLAGS="${CPPFLAGS}"
+	export CGO_CFLAGS="${CFLAGS}"
+	export CGO_CXXFLAGS="${CXXFLAGS}"
+	export CGO_LDFLAGS="${LDFLAGS}"
+	export GOPATH="${wrksrc}/gopath"
+	export GOFLAGS="-buildmode=pie -buildvcs=false -trimpath -mod=readonly -modcacherw"
+
+	make VERSION="v${version}" all
+}
+
+do_install() {
+	vmkdir /usr/bin
+	vbin bin/doubletake
+	vbin bin/doubletake-ctl
+	vbin bin/doubletake-ui
+	vbin bin/doubletake-test-receiver
+
+	vmkdir /usr/share/applications
+	sed 's|^Exec=doubletake-ui|Exec=/usr/bin/doubletake-ui|' \
+		share/applications/doubletake-ui.desktop \
+		> "${DESTDIR}/usr/share/applications/doubletake-ui.desktop"
+
+	vinstall share/icons/hicolor/scalable/apps/doubletake.svg \
+		644 /usr/share/icons/hicolor/scalable/apps
+
+	vmkdir /usr/share/man/man1
+	vinstall man/man1/doubletake.1 644 /usr/share/man/man1
+	vinstall man/man1/doubletake-ctl.1 644 /usr/share/man/man1
+	vinstall man/man1/doubletake-test-receiver.1 644 /usr/share/man/man1
+
+	vdoc "${FILESDIR}/README.voidlinux"
+}

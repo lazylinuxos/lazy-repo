@@ -1,0 +1,5 @@
+Optional dependencies:
+
+* `bash-completion` bash completion support
+* `gstreamer1-pipewire` PipeWire capture support
+* `xdg-desktop-portal` desktop portal support

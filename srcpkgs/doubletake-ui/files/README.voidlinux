@@ -1,0 +1,6 @@
+Optional dependencies:
+
+* `pipewire` PipeWire audio integration
+* `xdg-desktop-portal` desktop portal support
+* `NetworkManager` Miracast Wi-Fi Direct support
+* `wpa_supplicant` Miracast Wi-Fi Direct support
