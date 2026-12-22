@@ -1,6 +1,6 @@
 # Template file for 'fluux-messenger-bin'
 pkgname=fluux-messenger-bin
-version=0.19.1
+version=0.19.2
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="AGPL-3.0-only"
 homepage="https://github.com/processone/fluux-messenger"
 distfiles="https://github.com/processone/fluux-messenger/releases/download/v${version}/Fluux-Messenger_${version}_Linux_x64.rpm"
-checksum=2bd8cd80ec19f44008461778d68c2af9655c8be28578bdd8c97fe6c2a5c752ab
+checksum=61f1e4ed19d5ee32e44c8066cc3d93776e88f0cc5cdbbe5b3cdffc8ed7cb3fd5
 
 do_install() {
 	vcopy "*" /

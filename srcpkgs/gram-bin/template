@@ -1,6 +1,6 @@
 # Template file for 'gram-bin'
 pkgname=gram-bin
-version=3.8.0
+version=3.8.1
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later OR Apache-2.0"
 homepage="https://gram.liten.app"
 distfiles="https://codeberg.org/GramEditor/gram/releases/download/${version}/gram-linux-x86_64-${version}.tar.gz"
-checksum=dd0e8113cf7516556f982ed6a011cadb9487b442e5c1e82eedba08ee497ab69a
+checksum=adc47e4de044194ff2b4cfc2660e09399d098765446963a0948cfa0fa479cceb
 conflicts="gram>=0"
 replaces="gram>=0"
 noshlibprovides=yes
