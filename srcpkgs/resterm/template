@@ -1,6 +1,6 @@
 # Template file for 'resterm'
 pkgname=resterm
-version=1.19.0
+version=1.20.0
 revision=1
 build_style=go
 go_import_path="github.com/unkn0wn-root/resterm"
@@ -10,4 +10,4 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="Apache-2.0"
 homepage="https://github.com/unkn0wn-root/resterm"
 distfiles="https://github.com/unkn0wn-root/resterm/archive/refs/tags/v${version}.tar.gz"
-checksum=682007cd55e97cc9ded846c34d98f20b21d470fc1652ab0b8d07c59f064a865f
+checksum=640717c40ac2f0a6098d3425ae1f6dc0c54e9268a46549d446353c3ffd2a7968

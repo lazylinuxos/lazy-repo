@@ -1,6 +1,6 @@
 # Template file for 'instantwm'
 pkgname=instantwm
-version=0.10.0
+version=0.11.0
 revision=1
 build_style=cargo
 make_build_args="--bin instantwm --bin instantwmctl"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://instantos.io"
 distfiles="https://github.com/instantOS/instantWM/archive/refs/tags/v${version}.tar.gz"
-checksum=07ab219afec9e343e3253eb2e13b0050d6d4411763d2673a4cf4a013a386faf6
+checksum=49c350ec794b8fbad5e01abc5d39a399abc18f209ce60e3196ba270d443b92f6
 
 do_install() {
 	vbin target/${RUST_TARGET}/release/instantwm

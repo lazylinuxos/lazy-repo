@@ -1,6 +1,6 @@
 # Template file for 'brave-origin-bin'
 pkgname=brave-origin-bin
-version=1.101.67
+version=1.101.68
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -11,7 +11,7 @@ license="MPL-2.0"
 homepage="https://www.brave.com/"
 changelog="https://brave.com/latest/"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin-${version}-1.x86_64.rpm"
-checksum=d01685b7eed4cf8a75553109bb0fc9fd69f39d5216a544b385229f4b80b8c3cf
+checksum=86f47b9bb372f33e2507fbf646631a74c61d95129a254914d404eedf0706d8aa
 
 do_install() {
 	# Remove cron job

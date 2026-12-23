@@ -1,6 +1,6 @@
 # Template file for 'brave-bin'
 pkgname=brave-bin
-version=1.101.67
+version=1.101.68
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -11,7 +11,7 @@ license="MPL-2.0"
 homepage="https://www.brave.com/"
 changelog="https://brave.com/latest/"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser-${version}-1.x86_64.rpm"
-checksum=ded52c4e690bba5454a237c6660602011de43fdd0bfa0cb9a78831d0bfb5804b
+checksum=8aef55d8a16768ea07219e17ec15e31493400201be7dba25ce122999055d891b
 replaces="brave>=0 brave-browser>=0"
 
 do_install() {
