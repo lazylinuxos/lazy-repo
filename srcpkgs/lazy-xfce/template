@@ -1,11 +1,15 @@
 # Template file for 'lazy-xfce'
 pkgname=lazy-xfce
 version=2026.12
-revision=1
+revision=4
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="python3"
-depends="NetworkManager alsa-pipewire dbus gnome-icon-theme-xfce lazy-theme-config network-manager-applet papirus-icon-theme pipewire polkit thunar-archive-plugin thunar-media-tags-plugin thunar-shares-plugin wireplumber xfce4 xfce4-docklike-plugin xfce4-dynamic-workspaces xfce4-launcher-plugin xfce4-plugins xfce4-pulseaudio-plugin xlibre lazy-common-config lazy-wallpapers lazy-lightdm"
+depends="NetworkManager alsa-pipewire dbus gnome-icon-theme-xfce elementary-xfce-icons human-theme-gtk
+ lazy-theme-config network-manager-applet papirus-icon-theme pipewire polkit thunar-archive-plugin
+ thunar-media-tags-plugin thunar-shares-plugin wireplumber xfce4 xfce4-docklike-plugin xfce4-dynamic-workspaces
+ xfce4-launcher-plugin xfce4-plugins xfce4-pulseaudio-plugin xlibre
+ lazy-common-config lazy-wallpapers lazy-lightdm"
 short_desc="LazyLinux XFCE desktop profile"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"

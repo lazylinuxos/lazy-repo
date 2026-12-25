@@ -1,0 +1,76 @@
+# See the full configuration reference: https://rioterm.com/docs/config
+
+# General
+confirm-before-quit = false
+copy-on-select = false
+hide-mouse-cursor-when-typing = true
+draw-bold-text-with-light-colors = false
+ignore-selection-foreground-color = false
+shell-integration = true
+line-height = 1.1
+
+# Window
+[window]
+width = 1100
+height = 720
+opacity = 1.0
+blur = false
+decorations = "Enabled"
+
+# Navigation / Tabs
+[navigation]
+mode = "Tab"
+hide-if-single = true
+use-split = true
+max-tab-width = 220
+unfocused-split-opacity = 0.85
+unfocused-split-fill = "#FAF6F0"
+
+# Font
+[fonts]
+size = 13
+hinting = true
+
+[fonts.regular]
+family = "DejaVu Sans Mono"
+style = "Normal"
+weight = 400
+
+[fonts.bold]
+family = "DejaVu Sans Mono"
+style = "Normal"
+weight = 700
+
+[fonts.italic]
+family = "DejaVu Sans Mono"
+style = "Italic"
+weight = 400
+
+[fonts.bold-italic]
+family = "DejaVu Sans Mono"
+style = "Italic"
+weight = 700
+
+# Cursor
+[cursor]
+shape = "block"
+blinking = false
+
+# Scroll
+[scroll]
+multiplier = 3.0
+divider = 1.0
+
+# Bell
+[bell]
+tab-indicator = true
+
+# Renderer
+[renderer]
+disable-occluded-render = true
+disable-unfocused-render = false
+
+# Developer
+[developer]
+log-level = "OFF"
+enable-log-file = false

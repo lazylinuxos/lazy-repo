@@ -24,7 +24,7 @@ local modkey = "Mod4" -- Super, matching dwm's MODKEY (Mod4Mask)
 
 oxwm.set_modkey(modkey)
 -- st is bundled in this repo if you prefer it: oxwm.set_terminal("st")
-oxwm.set_terminal("kitty")
+oxwm.set_terminal("nare")
 oxwm.set_tags({
     "", -- 1: Terminal
     "󰊯", -- 2: Browser
