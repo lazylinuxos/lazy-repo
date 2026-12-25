@@ -1,6 +1,6 @@
 # Template file for 'clin-rs'
 pkgname=clin-rs
-version=1.0.0
+version=1.0.1
 revision=1
 build_style=cargo
 configure_args="--all-features"
@@ -12,7 +12,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/reekta92/clin-rs"
 distfiles="https://github.com/reekta92/clin-rs/archive/v${version}.tar.gz"
-checksum=06dd37e8e1bb338f90399c55d44df22a8409f355ed504ceda345113d577be0e9
+checksum=f4293ec92dc593632d0fc0977634e0ed4caa47c1530f9a4d9d2de60125466137
 
 export LIBGIT2_NO_VENDOR=1
 

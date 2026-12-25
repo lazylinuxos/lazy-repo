@@ -1,6 +1,6 @@
 # Template file for 'omtalk'
 pkgname=omtalk
-version=0.1.16
+version=0.1.18
 revision=1
 build_style=cargo
 build_helper="rust"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/gAlleb/omtalk"
 distfiles="https://github.com/gAlleb/omtalk/archive/refs/tags/v${version}.tar.gz"
-checksum=41425264d0a9d84704eb4a647a206b1138a75148511f63a8e267645ff71ff16d
+checksum=8a4e7a057e088adae18e06e07569a8242f9a0dd805e3e02de6b2fcf70c69513d
 
 do_install() {
     vbin target/${RUST_TARGET}/release/omtalk

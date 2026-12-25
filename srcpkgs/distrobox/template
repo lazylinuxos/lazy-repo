@@ -1,15 +1,18 @@
 # Template file for 'distrobox'
 pkgname=distrobox
-version=1.8.2.6
+version=2.0.0
 revision=1
+build_style=gnu-makefile
+make_build_args="LDFLAGS="
+make_install_args="PREFIX=/usr DESTDIR=${DESTDIR}"
+hostmakedepends="go"
 short_desc="Podman/Docker wrapper to use any linux distribution in your terminal"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://distrobox.it"
 distfiles="https://github.com/89luca89/${pkgname}/archive/${version}.tar.gz"
-checksum=693c85f44720f9c2be8691141eaa1dc2773ee37e63ae02fff8b838dcf54c413e
+checksum=8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a
 
-do_install() {
-	./install --prefix "${DESTDIR}/usr"
+post_install() {
 	for f in $(find docs -type f -name '*.md'); do vdoc "$f"; done
 }
