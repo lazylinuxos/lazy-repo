@@ -1,6 +1,6 @@
 # Template file for 'lazy-wallpapers'
 pkgname=lazy-wallpapers
-version=2026.12.23
+version=2026.12
 revision=1
 archs="x86_64"
 create_wrksrc=yes
