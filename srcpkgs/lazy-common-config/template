@@ -1,6 +1,6 @@
 # Template file for 'lazy-common-config'
 pkgname=lazy-common-config
-version=2026.12.21
+version=2026.12
 revision=1
 archs="x86_64"
 create_wrksrc=yes

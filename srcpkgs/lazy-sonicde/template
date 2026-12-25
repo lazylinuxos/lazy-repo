@@ -1,16 +1,14 @@
 # Template file for 'lazy-sonicde'
 pkgname=lazy-sonicde
-version=2026.12.18
-revision=2
+version=2026.12
+revision=1
 archs="x86_64"
 create_wrksrc=yes
-depends="NetworkManager alsa-pipewire blackhole-vl-repo dbus elogind papirus-icon-theme pipewire polkit power-profiles-daemon sddm sonic-ecco sonic-terminal sonicde-meta sonicde-repo wireplumber xlibre xlibre-repo lazy-common-config lazy-wallpapers"
+depends="NetworkManager alsa-pipewire blackhole-vl-repo dbus elogind papirus-icon-theme pipewire polkit power-profiles-daemon sonic-ecco sonic-terminal sonicde-meta sonicde-repo wireplumber xlibre xlibre-repo lazy-common-config lazy-wallpapers lazy-sddm"
 short_desc="LazyLinux SonicDE desktop profile"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/lazylinuxos/lazylinux-mklive"
-conflicts="lazy-mango-dms>=0 lazy-oxwm>=0 lazy-skarwm-anush>=0
- lazy-umbriel-noctalia>=0 lazy-xfce>=0"
 
 do_install() {
 	vcopy "${FILESDIR}/rootfs/*" /

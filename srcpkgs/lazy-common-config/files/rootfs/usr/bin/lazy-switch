@@ -1,0 +1,66 @@
+#!/bin/sh
+# Switch active LazyLinux desktop profile and its display manager.
+set -eu
+
+usage() {
+    echo "usage: lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia>" >&2
+    exit 2
+}
+
+profile=${1:-}
+case "$profile" in
+    xfce|oxwm|skarwm-anush) dm_pkg=lazy-lightdm ;;
+    sonicde) dm_pkg=lazy-sddm ;;
+    mango-dms) dm_pkg=lazy-greetd-dms ;;
+    umbriel-noctalia) dm_pkg=lazy-greetd-noctalia ;;
+    *) usage ;;
+esac
+
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo -E "$0" "$profile"
+fi
+
+profile_pkg="lazy-$profile"
+for pkg in "$profile_pkg" "$dm_pkg"; do
+    if ! xbps-query "$pkg" >/dev/null 2>&1; then
+        xbps-install -Sy "$pkg"
+    fi
+done
+
+/bin/sh /usr/share/lazy/apply-profile.sh "$profile"
+/bin/sh /usr/share/lazy/apply-dm.sh "$dm_pkg"
+
+# Apply profile defaults to the invoking user's home, backing up overwritten files.
+target_user=${SUDO_USER:-}
+if [ -n "$target_user" ] && [ "$target_user" != root ]; then
+    passwd_entry=$(getent passwd "$target_user" || true)
+    home=$(printf '%s\n' "$passwd_entry" | cut -d: -f6)
+    uid_gid=$(printf '%s\n' "$passwd_entry" | cut -d: -f3,4)
+    src="/usr/share/lazy/profiles/$profile/rootfs/etc/skel"
+    if [ -n "$home" ] && [ -d "$home" ] && [ -d "$src" ] && [ -n "$uid_gid" ]; then
+        backup="$home/.lazy-profile-backup-$(date +%Y%m%d-%H%M%S)"
+        (cd "$src" && find . -type d -print) | while IFS= read -r rel; do
+            dir="$home/${rel#./}"
+            mkdir -p "$dir"
+            chown "$uid_gid" "$dir"
+        done
+        (cd "$src" && find . \( -type f -o -type l \) -print) | while IFS= read -r rel; do
+            dest="$home/${rel#./}"
+            mkdir -p "$(dirname "$dest")"
+            chown "$uid_gid" "$(dirname "$dest")"
+            if [ -e "$dest" ] || [ -L "$dest" ]; then
+                mkdir -p "$backup/$(dirname "$rel")"
+                cp -a "$dest" "$backup/$rel"
+            fi
+            rm -f "$dest"
+            cp -a "$src/$rel" "$dest"
+            chown -h "$uid_gid" "$dest"
+        done
+        if [ -d "$backup" ]; then
+            chmod 700 "$backup"
+            chown -Rh "$uid_gid" "$backup"
+        fi
+    fi
+fi
+
+printf 'Active profile: %s (%s)\n' "$profile" "$dm_pkg"

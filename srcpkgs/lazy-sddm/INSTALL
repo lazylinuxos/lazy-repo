@@ -1,0 +1,7 @@
+case "$ACTION" in
+    post)
+        if [ "$UPDATE" != "yes" ] && [ ! -e /etc/lazy-active-dm ]; then
+            /bin/sh /usr/share/lazy/apply-dm.sh lazy-sddm
+        fi
+        ;;
+esac

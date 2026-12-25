@@ -1,12 +1,15 @@
 case "$ACTION" in
     post)
         if [ "$UPDATE" != "yes" ]; then
-            for service in sshd chronyd podman tlp cupsd bluetoothd cronie snooze-daily socklog-unix nanoklogd preload nix-daemon smbd dbus elogind greetd NetworkManager polkitd power-profiles-daemon; do
+            for service in sshd chronyd podman tlp cupsd bluetoothd cronie snooze-daily socklog-unix nanoklogd preload nix-daemon smbd dbus elogind NetworkManager polkitd power-profiles-daemon; do
                 if [ -d "/etc/sv/$service" ]; then
                     ln -sfn "/etc/sv/$service" \
                         "/etc/runit/runsvdir/default/$service"
                 fi
             done
+            if [ ! -e /etc/lazy-active-profile ]; then
+                /bin/sh /usr/share/lazy/apply-profile.sh umbriel-noctalia
+            fi
         fi
         ;;
 esac
