@@ -1,6 +1,6 @@
 # Template file for 'doublecmd-qt6-bin'
 pkgname=doublecmd-qt6-bin
-version=1.2.12
+version=1.2.13
 revision=1
 archs="x86_64"
 hostmakedepends="tar xz"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-2.0-or-later"
 homepage="http://doublecmd.sourceforge.net/"
 distfiles="https://github.com/doublecmd/doublecmd/releases/download/v${version}/doublecmd-${version}.qt6.x86_64.tar.xz"
-checksum=0dd8aa1a84477a93b89b663ebd5cef2c6061395cb9edfdfc4004adbd7cfeea43
+checksum=644ecb6f2801a6474c3bafb35abdb3ba76c1e967e168825e0b2ad21e0d9a7b23
 make_dirs="/usr/lib/doublecmd/settings 1777 root root"
 nopie=yes
 noshlibprovides=yes
