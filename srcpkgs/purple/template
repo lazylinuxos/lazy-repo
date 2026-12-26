@@ -1,6 +1,6 @@
 # Template file for 'purple'
 pkgname=purple
-version=4.1.0
+version=4.1.1
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -11,7 +11,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/erickochen/purple"
 distfiles="https://github.com/erickochen/purple/archive/refs/tags/v${version}.tar.gz"
-checksum=0b1cad4466ca6b154739b03bfa3e0abbd3137b1eff576d3401098038ebef0b05
+checksum=226937ba34b922c98fd46004c18c9294229f9150198dd25b7303668165da9435
 nopie=yes
 
 CFLAGS+=" -fPIC"

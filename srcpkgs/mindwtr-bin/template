@@ -1,6 +1,6 @@
 # Template file for 'mindwtr-bin'
 pkgname=mindwtr-bin
-version=1.4.0
+version=1.4.1
 revision=1
 hostmakedepends="tar xz"
 depends="gtk+3 libwebkit2gtk41 libayatana-appindicator"
@@ -9,7 +9,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="AGPL-3.0-only"
 homepage="https://github.com/dongdongbh/Mindwtr"
 distfiles="https://github.com/dongdongbh/Mindwtr/releases/download/v${version}/mindwtr_${version}_amd64.deb"
-checksum=b8723e5d65daca5de90bc1bd87397fbd2ab3be015ff0e009f25d2941214b33f6
+checksum=b44d587ae5dca20a987db9ab80b2785ca927f76d08051a9fd42cba9ccdc0e61c
 nopie=yes
 
 do_extract() {
