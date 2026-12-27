@@ -1,0 +1,11 @@
+--- a/Makefile	2026-09-12 16:02:27.000000000 +0400
++++ b/Makefile	2026-12-27 14:32:29.861452357 +0400
+@@ -36,7 +36,7 @@
+ 	fi
+ 
+ $(TARGET): check-deps $(SOURCES)
+-	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o $@ $(SOURCES) $(LDLIBS)
++	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -shared -o $@ $(SOURCES) $(LDLIBS)
+ 
+ install: check-deps $(TARGET)
+ 	install -d "$(DESTDIR)$(PLUGIN_DIR)" "$(DESTDIR)$(DESKTOP_DIR)"

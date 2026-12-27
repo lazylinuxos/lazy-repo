@@ -1,0 +1,13 @@
+# Template file for 'xfce4-mpris-controls-plugin'
+pkgname=xfce4-mpris-controls-plugin
+version=1.2.0
+revision=1
+build_style=gnu-makefile
+hostmakedepends="pkg-config"
+makedepends="gtk+3-devel libxfce4ui-devel xfce4-panel-devel"
+short_desc="MPRIS media controls plugin for the Xfce panel"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/mkonopik87/xfce4-mpris-controls-plugin"
+distfiles="https://github.com/mkonopik87/${pkgname}/archive/refs/tags/v.${version}.tar.gz"
+checksum=c92bf903ad255629eb45e6e160a3233960563d9c5f2248628dba80ae58b71547

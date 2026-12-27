@@ -1,7 +1,7 @@
 # Template file for 'lazy-mango-dms'
 pkgname=lazy-mango-dms
 version=2026.12
-revision=5
+revision=6
 archs="x86_64"
 create_wrksrc=yes
 depends="mangowc quickshell dms-shell dfiles dcal dgop dsearch dedit dux-icons ImageMagick NetworkManager
