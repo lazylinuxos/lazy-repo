@@ -1,0 +1,44 @@
+# Template file for 'dedit'
+pkgname=dedit
+version=${VERSION}
+revision=1
+build_style=go
+build_wrksrc="core"
+go_import_path="github.com/duxlabs-dev/dux-edit/core"
+go_package="${go_import_path}/cmd/dedit"
+go_build_tags="withshell"
+go_ldflags="-X main.Version=${version}"
+depends="dux-qt-runtime>=0.4.3 qt6-declarative"
+short_desc="Text and document editor for the Dux Labs desktop"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="MIT"
+homepage="https://github.com/duxlabs-dev/dux-edit"
+changelog="https://github.com/duxlabs-dev/dux-edit/releases"
+distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dedit-${version}.tar.gz"
+checksum=${SHA256}
+
+pre_build() {
+	export GOTOOLCHAIN=auto
+	rm -rf internal/shellembed/dist
+	cp -aL "${wrksrc}/quickshell" internal/shellembed/dist
+	rm -rf internal/shellembed/dist/tests
+	rm -f internal/shellembed/dist/.qmlls.ini internal/shellembed/dist/translations/extract_translations.py
+}
+
+post_install() {
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.svg" 644 usr/share/icons/hicolor/scalable/apps
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.metainfo.xml" 644 usr/share/metainfo
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.policy" 644 usr/share/polkit-1/actions
+
+	vmkdir usr/share/bash-completion/completions
+	vmkdir usr/share/zsh/site-functions
+	vmkdir usr/share/fish/vendor_completions.d
+	if [ -z "$CROSS_BUILD" ]; then
+		"${DESTDIR}/usr/bin/dedit" completion bash > "${DESTDIR}/usr/share/bash-completion/completions/dedit"
+		"${DESTDIR}/usr/bin/dedit" completion zsh  > "${DESTDIR}/usr/share/zsh/site-functions/_dedit"
+		"${DESTDIR}/usr/bin/dedit" completion fish > "${DESTDIR}/usr/share/fish/vendor_completions.d/dedit.fish"
+	fi
+
+	vlicense "${wrksrc}/LICENSE"
+}

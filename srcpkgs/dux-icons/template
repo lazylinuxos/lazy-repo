@@ -1,0 +1,20 @@
+# Template file for 'dux-icons'
+pkgname=dux-icons
+version=2.2.1
+revision=1
+build_style=go
+go_import_path="github.com/duxlabs-dev/dux-icons"
+go_package="${go_import_path}/cmd/dux-icons"
+make_check_target=". ./internal/... ./cmd/..."
+depends="hicolor-icon-theme"
+short_desc="Icon theme generator that follows your Material colors"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="MIT, Apache-2.0"
+homepage="https://github.com/duxlabs-dev/dux-icons"
+changelog="https://github.com/duxlabs-dev/dux-icons/releases"
+distfiles="https://github.com/duxlabs-dev/dux-icons/archive/v${version}/dux-icons-${version}.tar.gz"
+checksum=23db5123a5fcce9f31179091e7987a97799ce81918d252ca0279da6c23a98712
+
+post_install() {
+	vlicense LICENSE
+}
