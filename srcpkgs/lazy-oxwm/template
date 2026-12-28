@@ -1,7 +1,7 @@
 # Template file for 'lazy-oxwm'
 pkgname=lazy-oxwm
 version=2026.12
-revision=8
+revision=9
 archs="x86_64"
 create_wrksrc=yes
 depends="NetworkManager Thunar acpid alsa-pipewire dbus elogind gnome-icon-theme-xfce

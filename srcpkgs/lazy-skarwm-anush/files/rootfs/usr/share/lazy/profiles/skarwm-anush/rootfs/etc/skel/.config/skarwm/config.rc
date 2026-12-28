@@ -85,6 +85,8 @@ call : Alt + Shift + Tab : overview_prev
 autostart : "pipewire"
 autostart : "pipewire-pulse"
 autostart : "lxqt-policykit-agent"
+autostart : "xdg-user-dirs-update"
+autostart : "xdg-user-dirs-gtk-update"
 autostart : "dunst -config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/dunst/dunstrc"
 autostart : "picom --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/picom/picom.conf ${ANUSH_PICOM_ARGS:---no-use-damage} -b"
 autostart : "udiskie --smart-tray"

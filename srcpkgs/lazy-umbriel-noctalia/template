@@ -1,7 +1,7 @@
 # Template file for 'lazy-umbriel-noctalia'
 pkgname=lazy-umbriel-noctalia
 version=2026.12
-revision=9
+revision=10
 archs="x86_64"
 create_wrksrc=yes
 depends="umbriel luciole noctalia xdg-desktop-portal-umbriel xdg-desktop-portal ImageMagick
