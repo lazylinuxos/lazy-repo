@@ -1,6 +1,6 @@
 # Template file for 'ost'
 pkgname=ost
-version=0.6.9
+version=0.6.13
 revision=1
 archs="x86_64"
 build_style=cargo
@@ -18,7 +18,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/RandyNorthrup/ost"
 distfiles="https://github.com/RandyNorthrup/ost/archive/refs/tags/v${version}.tar.gz"
-checksum=4e5a1ebde491f8ddba7acbe466d40c0a112b9800ebb17afcaa8e155c0fb11785
+checksum=ca7e45092d37b83ed2ff5a517ccc3ed7deb30d5a691638fdb2c412fefdb0aa74
 nocross=yes
 
 export CARGO_BUILD_JOBS=2

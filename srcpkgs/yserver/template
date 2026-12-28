@@ -1,6 +1,6 @@
 # Template file for 'yserver'
 pkgname=yserver
-version=1.10.0
+version=1.10.1
 revision=1
 build_style=cargo
 build_helper=rust
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/joske/yserver"
 distfiles="https://github.com/joske/yserver/archive/refs/tags/v${version}.tar.gz"
-checksum=b7487d696b8f9607f00c3a968bc203087d26fc28e7931d5ef52d05614158d87a
+checksum=25aabe4d1f10104242906b37bbe04db8d5893fc8321335ceee1c86f5c66b800e
 
 export CARGO_PROFILE_RELEASE_LTO=false
 export CARGO_INCREMENTAL=0
