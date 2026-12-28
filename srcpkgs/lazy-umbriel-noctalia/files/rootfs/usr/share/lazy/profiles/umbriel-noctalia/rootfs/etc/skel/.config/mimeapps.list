@@ -1,5 +1,5 @@
 [Added Associations]
-text/plain=org.xfce.mousepad.desktop;
+text/plain=featherpad.desktop;
 
 [Default Applications]
-text/plain=org.xfce.mousepad.desktop
+text/plain=featherpad.desktop

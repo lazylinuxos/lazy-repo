@@ -1,5 +1,5 @@
 [Added Associations]
-text/plain=org.xfce.mousepad.desktop;
+text/plain=dev.duxlabs.edit.desktop;
 
 [Default Applications]
-text/plain=org.xfce.mousepad.desktop
+text/plain=dev.duxlabs.edit.desktop

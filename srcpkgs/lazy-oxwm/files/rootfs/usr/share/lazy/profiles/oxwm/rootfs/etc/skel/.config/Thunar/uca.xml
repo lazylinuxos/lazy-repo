@@ -28,7 +28,7 @@
 	<name>Open root terminal here</name>
 	<submenu></submenu>
 	<unique-id>1674396583008262-1</unique-id>
-	<command>xfce4-terminal -e &quot;sudo -s&quot;</command>
+	<command>nare -e sudo -s</command>
 	<description></description>
 	<range>*</range>
 	<patterns>*</patterns>

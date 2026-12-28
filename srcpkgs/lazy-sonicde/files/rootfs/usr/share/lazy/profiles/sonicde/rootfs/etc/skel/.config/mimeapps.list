@@ -1,0 +1,11 @@
+[Added Associations]
+text/plain=org.kde.kwrite.desktop;
+
+[Default Applications]
+text/plain=org.kde.kwrite.desktop
+application/xml=org.kde.kwrite.desktop
+text/x-csrc=org.kde.kwrite.desktop
+text/x-chdr=org.kde.kwrite.desktop
+text/x-c++src=org.kde.kwrite.desktop
+application/x-shellscript=org.kde.kwrite.desktop
+application/x-desktop=org.kde.kwrite.desktop

@@ -66,7 +66,7 @@ oxwm.set_layout_symbol("scrolling", "󰓡") -- horizontal-scroll (swap if you pr
 oxwm.rule.add({ class = "Gimp", tag = 9, focus = true })
 oxwm.rule.add({ class = "mpv", floating = true, focus = true })
 oxwm.rule.add({ class = "Pavucontrol", floating = true, focus = true })
-oxwm.rule.add({ class = "qimgv", floating = true, focus = true })
+oxwm.rule.add({ class = "qView", floating = true, focus = true })
 
 --------------------------------------------------------------------------------
 -- Bar
@@ -143,14 +143,14 @@ oxwm.bar.set_blocks({
         interval = 1,
         color = catppuccin.blue,
         underline = true,
-	click = { command = "kitty -- bluetui", floating = true },
+	click = { command = "nare -e bluetui", floating = true },
     }),
     pipe(),
     oxwm.bar.block.shell({
         command = "pamixer --get-volume 2>/dev/null || echo 0",
         format = "󰕾 {}%", interval = 2, color = catppuccin.fg, underline = true,
         -- Click opens pulsemixer (TUI) floating + centered (set_floating_position).
-        click = { command = "kitty -- pulsemixer", floating = true },
+        click = { command = "nare -e pulsemixer", floating = true },
     }),
     pipe(),
     oxwm.bar.block.shell({
@@ -165,7 +165,7 @@ oxwm.bar.set_blocks({
     oxwm.bar.block.datetime({
         format = "󰸘 {}", date_format = "%a, %b %d - %-I:%M %p",
         interval = 1, color = catppuccin.cyan, underline = true,
-	click = { command = "kitty -- khal interactive", floating = true },
+	click = { command = "nare -e khal interactive", floating = true },
     }),
     pipe(),
     oxwm.bar.block.systray({
@@ -186,7 +186,7 @@ oxwm.key.bind({ modkey }, "V",
     oxwm.spawn({ "sh", "-c", "CM_LAUNCHER=\"rofi\" clipmenu -p \"Clipboard\" -i -theme ~/.config/rofi/clipboard/type-1/style-1.rasi" }))
 oxwm.key.bind({ modkey }, "F", oxwm.spawn({ "thunar" }))
 oxwm.key.bind({ modkey }, "B", oxwm.spawn({ "brave-browser-stable" }))
-oxwm.key.bind({ modkey }, "E", oxwm.spawn({ "kitty -- nvim" }))
+oxwm.key.bind({ modkey }, "E", oxwm.spawn({ "nare -e nvim" }))
 oxwm.key.bind({ modkey }, "Q", oxwm.client.kill())
 oxwm.key.bind({ modkey, "Shift" }, "Q", oxwm.quit())
 oxwm.key.bind({ modkey, "Shift" }, "R", oxwm.restart())
@@ -284,6 +284,8 @@ end
 --------------------------------------------------------------------------------
 oxwm.autostart("xsettingsd")
 oxwm.autostart("clipmenud")
+oxwm.autostart("pipewire")
+oxwm.autostart("pipewire-pulse")
 oxwm.autostart("caffeine start")
 oxwm.autostart("lxqt-policykit-agent")
 oxwm.autostart("dunst -config ~/.config/dunst/dunstrc")

@@ -24,7 +24,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia", "rio"]
+autostart = ["pipewire", "pipewire-pulse", "/usr/libexec/polkit-mate-authentication-agent-1", "xdg-user-dirs-update", "xdg-user-dirs-gtk-update", "udiskie -at", "octoxbps-notifier", "noctalia", "rio"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true

@@ -60,7 +60,6 @@ workspace_layout : 3 : dwindle
 
 # bind: run a shell command. Combo = modifier tokens + one key.
 bind : mod + Return : "nare --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/nare/nare.conf"
-#bind : mod + Return : "kitty --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/kitty/kitty.conf"
 # >>> anush shell (managed by anushctl) >>>
 bind : mod + a : "anushctl launcher toggle"
 bind : mod + v : "anushctl clipboard toggle"
@@ -83,6 +82,8 @@ call : Alt + Shift + Tab : overview_prev
 
 # Start the anush desktop environment components.
 # autostart: run once at startup (not re-run on reload).
+autostart : "pipewire"
+autostart : "pipewire-pulse"
 autostart : "lxqt-policykit-agent"
 autostart : "dunst -config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/dunst/dunstrc"
 autostart : "picom --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/picom/picom.conf ${ANUSH_PICOM_ARGS:---no-use-damage} -b"

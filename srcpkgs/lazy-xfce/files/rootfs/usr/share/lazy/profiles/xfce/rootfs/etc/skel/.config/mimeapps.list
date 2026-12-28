@@ -1,6 +1,6 @@
 [Default Applications]
-image/png=org.xfce.ristretto.desktop
-image/jpeg=org.xfce.ristretto.desktop
+image/png=com.interversehq.qView.desktop
+image/jpeg=com.interversehq.qView.desktop
 x-scheme-handler/eclipse+command=_usr_lib_dbeaver_.desktop
 application/mxf=vlc.desktop
 application/ogg=vlc.desktop
@@ -77,8 +77,8 @@ x-scheme-handler/https=re.sonny.Junction.desktop
 x-scheme-handler/http=re.sonny.Junction.desktop
 
 [Added Associations]
-image/png=org.xfce.ristretto.desktop;
-image/jpeg=org.xfce.ristretto.desktop;
+image/png=com.interversehq.qView.desktop;
+image/jpeg=com.interversehq.qView.desktop;
 application/mxf=vlc.desktop;
 application/ogg=vlc.desktop;
 application/ram=vlc.desktop;
