@@ -1,6 +1,6 @@
 # Template file for 'lightforge'
 pkgname=lightforge
-version=1.0.0.beta.13
+version=1.0.0.beta.16
 revision=1
 _tag="${version/.beta/-beta}"
 archs="x86_64"
@@ -13,7 +13,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/LightforgeProject/lightforge"
 distfiles="https://github.com/LightforgeProject/lightforge/archive/refs/tags/v${_tag}.tar.gz"
-checksum=7836b5c891d61780f1e648ee94abe6ff02f88596e0f1f80156704ddb2d6d7b20
+checksum=66c78d164fe35d40232f446a6e66e4ff76b95d0a6a575ec0d3f4b294c12684c8
 
 do_install() {
 	vbin target/${RUST_TARGET}/release/lightforge-gui

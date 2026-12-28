@@ -59,7 +59,7 @@ workspace_layout : 3 : dwindle
 # ---- launching ----------------------------------------------------------------
 
 # bind: run a shell command. Combo = modifier tokens + one key.
-bind : mod + Return : "nare --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/nare/nare.conf"
+bind : mod + Return : "nare --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/skarwm/anush}/nare/nare.conf"
 # >>> anush shell (managed by anushctl) >>>
 bind : mod + a : "anushctl launcher toggle"
 bind : mod + v : "anushctl clipboard toggle"
@@ -87,8 +87,8 @@ autostart : "pipewire-pulse"
 autostart : "lxqt-policykit-agent"
 autostart : "xdg-user-dirs-update"
 autostart : "xdg-user-dirs-gtk-update"
-autostart : "dunst -config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/dunst/dunstrc"
-autostart : "picom --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/anush/config}/picom/picom.conf ${ANUSH_PICOM_ARGS:---no-use-damage} -b"
+autostart : "dunst -config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/skarwm/anush}/dunst/dunstrc"
+autostart : "picom --config ${ANUSH_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/skarwm/anush}/picom/picom.conf ${ANUSH_PICOM_ARGS:---no-use-damage} -b"
 autostart : "udiskie --smart-tray"
 
 # ---- key actions (call) ---------------------------------------------------------
