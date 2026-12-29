@@ -1,6 +1,6 @@
 # Template file for 'aralez'
 pkgname=aralez
-version=0.96.1
+version=0.96.2
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config cmake"
@@ -10,4 +10,4 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="Apache-2.0"
 homepage="https://github.com/sadoyan/aralez"
 distfiles="https://github.com/sadoyan/aralez/archive/refs/tags/v.${version}.tar.gz"
-checksum=4f6738fda1da251152305894764e3283eddbfbb7a06a26850a154b08c731ce33
+checksum=1d5566d58b1f9f439164523a5104b37b3e6c699cf27431de17ed6147f79dab90
