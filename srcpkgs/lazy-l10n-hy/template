@@ -1,0 +1,14 @@
+# Template file for 'lazy-l10n-hy'
+pkgname=lazy-l10n-hy
+version=2026.12
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+short_desc="Armenian translation catalogs for LazyLinux default components"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+
+do_install() {
+	vcopy "${FILESDIR}/rootfs/*" /
+}

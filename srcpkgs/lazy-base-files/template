@@ -1,7 +1,7 @@
 # Template file for 'lazy-base-files'
 pkgname=lazy-base-files
 version=0.146
-revision=6
+revision=7
 bootstrap=yes
 depends="xbps-triggers"
 short_desc="LazyLinux base system files"
@@ -91,6 +91,10 @@ do_install() {
 	# Install default dracut configuration.
 	vinstall ${FILESDIR}/dracut.conf.d.lazylinux.conf 644 \
 		usr/lib/dracut/dracut.conf.d 00-lazylinux.conf
+
+	# Armenian console keymap.
+	vinstall ${FILESDIR}/am.map.gz 644 \
+		usr/share/kbd/keymaps/i386/qwerty am.map.gz
 
 	# Create /proc/self/mounts -> /etc/mtab symlink.
 	ln -sf /proc/self/mounts ${DESTDIR}/etc/mtab

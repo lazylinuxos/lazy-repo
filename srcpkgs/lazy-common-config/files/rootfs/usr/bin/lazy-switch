@@ -2,8 +2,15 @@
 # Switch active LazyLinux desktop profile and its display manager.
 set -eu
 
+lang=${LANG%%_*}
+lang=${lang%%.*}
+
 usage() {
-    echo "usage: lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia>" >&2
+    if [ "$lang" = "hy" ]; then
+        echo "օգտագործում՝ lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia>" >&2
+    else
+        echo "usage: lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia>" >&2
+    fi
     exit 2
 }
 
@@ -63,4 +70,8 @@ if [ -n "$target_user" ] && [ "$target_user" != root ]; then
     fi
 fi
 
-printf 'Active profile: %s (%s)\n' "$profile" "$dm_pkg"
+if [ "$lang" = "hy" ]; then
+    printf 'Ակտիվ պրոֆիլ՝ %s (%s)\n' "$profile" "$dm_pkg"
+else
+    printf 'Active profile: %s (%s)\n' "$profile" "$dm_pkg"
+fi

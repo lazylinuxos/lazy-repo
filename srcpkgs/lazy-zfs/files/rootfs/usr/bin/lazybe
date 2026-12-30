@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""LazyLinux boot environment manager for ZFS roots."""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+POOL = os.environ.get("LAZY_ZFS_POOL", "zroot")
+ROOT_DATASET = f"{POOL}/ROOT"
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+
+
+def utc_stamp():
+    return datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+
+
+def run(args):
+    env = os.environ.copy()
+    env["LC_ALL"] = "C"
+    try:
+        return subprocess.run(args, capture_output=True, text=True, env=env, check=False)
+    except FileNotFoundError as error:
+        print(f"lazybe: {error}", file=sys.stderr)
+        sys.exit(1)
+
+
+def fail(message):
+    print(f"lazybe: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def validate_name(what, value):
+    if not value or not NAME_RE.match(value):
+        fail(f"invalid {what} name: {value!r}")
+
+
+def be_dataset(name):
+    return f"{ROOT_DATASET}/{name}"
+
+
+def active_be():
+    result = run(["zpool", "get", "-H", "-o", "value", "bootfs", POOL])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"cannot read bootfs for {POOL}")
+    value = result.stdout.strip()
+    prefix = f"{ROOT_DATASET}/"
+    if value.startswith(prefix):
+        return value[len(prefix):]
+    return None
+
+
+def be_exists(name):
+    result = run(["zfs", "list", "-H", "-o", "name", "-t", "filesystem", be_dataset(name)])
+    return result.returncode == 0
+
+
+def require_be(name):
+    if not be_exists(name):
+        fail(f"boot environment not found: {name}")
+
+
+def require_inactive(name):
+    if active_be() == name:
+        fail(f"cannot modify active boot environment: {name}")
+
+
+def cmd_list(_args):
+    active = active_be()
+    result = run(["zfs", "list", "-H", "-o", "name,mounted,used,creation", "-t", "filesystem", ROOT_DATASET])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"cannot list {ROOT_DATASET}")
+    print("NAME\tACTIVE\tMOUNTED\tUSED\tCREATION")
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        fields = line.split("\t")
+        if len(fields) < 4:
+            continue
+        dataset, mounted, used, creation = fields[0], fields[1], fields[2], "\t".join(fields[3:])
+        prefix = f"{ROOT_DATASET}/"
+        if not dataset.startswith(prefix):
+            continue
+        name = dataset[len(prefix):]
+        if "/" in name:
+            continue
+        print(f"{name}\t{'yes' if name == active else 'no'}\t{mounted}\t{used}\t{creation}")
+    return 0
+
+
+def cmd_create(args):
+    validate_name("boot environment", args.name)
+    if be_exists(args.name):
+        fail(f"boot environment already exists: {args.name}")
+    active = active_be()
+    if not active:
+        fail(f"cannot determine active boot environment in {POOL}")
+    stamp = utc_stamp()
+    snapshot = f"{be_dataset(active)}@lazybe-create-{stamp}"
+    result = run(["zfs", "snapshot", snapshot])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to snapshot {snapshot}")
+    target = be_dataset(args.name)
+    result = run(
+        ["zfs", "clone", "-o", "canmount=noauto", "-o", "mountpoint=/", snapshot, target]
+    )
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to clone {snapshot} to {target}")
+    print(f"created boot environment: {args.name}")
+    return 0
+
+
+def cmd_activate(args):
+    validate_name("boot environment", args.name)
+    require_be(args.name)
+    target = be_dataset(args.name)
+    result = run(["zpool", "set", f"bootfs={target}", POOL])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to set bootfs to {target}")
+    print(f"active boot environment for next boot: {args.name}")
+    return 0
+
+
+def cmd_snapshot(args):
+    name = args.name or active_be()
+    if not name:
+        fail(f"cannot determine active boot environment in {POOL}")
+    validate_name("boot environment", name)
+    require_be(name)
+    snap = args.snap or utc_stamp()
+    validate_name("snapshot", snap)
+    full = f"{be_dataset(name)}@{snap}"
+    result = run(["zfs", "snapshot", full])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to snapshot {full}")
+    print(f"snapshot created: {full}")
+    return 0
+
+
+def latest_snapshot(name):
+    result = run(["zfs", "list", "-H", "-o", "name", "-t", "snapshot", "-s", "creation", be_dataset(name)])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"cannot list snapshots for {name}")
+    snapshots = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if not snapshots:
+        fail(f"no snapshots for boot environment: {name}")
+    return snapshots[-1]
+
+
+def cmd_rollback(args):
+    validate_name("boot environment", args.name)
+    require_be(args.name)
+    require_inactive(args.name)
+    target = be_dataset(args.name)
+    if args.snap:
+        validate_name("snapshot", args.snap)
+        snapshot = f"{target}@{args.snap}"
+    else:
+        snapshot = latest_snapshot(args.name)
+    pre = f"{target}@pre-rollback-{utc_stamp()}"
+    result = run(["zfs", "snapshot", pre])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to create safety snapshot {pre}")
+    result = run(["zfs", "rollback", "-r", snapshot])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to rollback {snapshot}")
+    print(f"rolled back {args.name} to {snapshot}")
+    return 0
+
+
+def cmd_destroy(args):
+    validate_name("boot environment", args.name)
+    require_be(args.name)
+    require_inactive(args.name)
+    target = be_dataset(args.name)
+    mounted = run(["zfs", "list", "-H", "-o", "mounted", "-t", "filesystem", target])
+    if mounted.returncode == 0 and mounted.stdout.strip() == "yes":
+        fail(f"boot environment is mounted: {args.name}")
+    result = run(["zfs", "destroy", "-r", target])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to destroy {target}")
+    print(f"destroyed boot environment: {args.name}")
+    return 0
+
+
+def cmd_rename(args):
+    validate_name("boot environment", args.old)
+    validate_name("boot environment", args.new)
+    require_be(args.old)
+    require_inactive(args.old)
+    if be_exists(args.new):
+        fail(f"boot environment already exists: {args.new}")
+    old_ds = be_dataset(args.old)
+    new_ds = be_dataset(args.new)
+    result = run(["zfs", "rename", old_ds, new_ds])
+    if result.returncode != 0:
+        fail(result.stderr.strip() or f"failed to rename {old_ds} to {new_ds}")
+    active = run(["zpool", "get", "-H", "-o", "value", "bootfs", POOL])
+    if active.returncode == 0 and active.stdout.strip() == old_ds:
+        result = run(["zpool", "set", f"bootfs={new_ds}", POOL])
+        if result.returncode != 0:
+            fail(result.stderr.strip() or f"failed to update bootfs to {new_ds}")
+    print(f"renamed boot environment: {args.old} -> {args.new}")
+    return 0
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(prog="lazybe", description="LazyLinux ZFS boot environment manager")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("list")
+    p.set_defaults(func=cmd_list)
+
+    p = sub.add_parser("create")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_create)
+
+    p = sub.add_parser("activate")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_activate)
+
+    p = sub.add_parser("snapshot")
+    p.add_argument("name", nargs="?")
+    p.add_argument("snap", nargs="?")
+    p.set_defaults(func=cmd_snapshot)
+
+    p = sub.add_parser("rollback")
+    p.add_argument("name")
+    p.add_argument("snap", nargs="?")
+    p.set_defaults(func=cmd_rollback)
+
+    p = sub.add_parser("destroy")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_destroy)
+
+    p = sub.add_parser("rename")
+    p.add_argument("old")
+    p.add_argument("new")
+    p.set_defaults(func=cmd_rename)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

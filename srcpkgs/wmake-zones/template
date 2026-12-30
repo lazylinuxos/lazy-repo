@@ -1,0 +1,28 @@
+# Template file for 'wmake-zones'
+pkgname=wmake-zones
+version=0.6.2
+revision=1
+build_style=meson
+hostmakedepends="pkg-config"
+makedepends="librsvg-devel wayland-devel wayland-protocols"
+depends="at-spi2-core cairo fontconfig glib gtk+3 hicolor-icon-theme
+ libX11 libXext libXft libXi libXinerama libXrandr libXrender"
+checkdepends="AppStream ImageMagick python3 python3-gobject python3-Pillow
+ python3-xlib WindowMaker xdotool xorg-server-xephyr xorg-server-xvfb xprop
+ xwininfo xterm"
+short_desc="Window zones and automatic tiling for Window Maker and wlmaker"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-2.0-or-later"
+homepage="https://github.com/big-windowmaker/wmake-zones"
+distfiles="https://github.com/big-windowmaker/wmake-zones/archive/refs/tags/v${version}.tar.gz"
+checksum=bb49569826ee52d3e7df2e06e3eca76aece826ebbc1f689204fd5de820397853
+nostrip=yes
+
+post_install() {
+	vdoc README.md
+	vmkdir usr/share/doc/wmake-zones
+	vcopy docs usr/share/doc/wmake-zones/docs
+	vdoc ${FILESDIR}/README.voidlinux
+
+	rm -rf ${DESTDIR}/usr/share/doc/${pkgname}/docs/screenshots
+}

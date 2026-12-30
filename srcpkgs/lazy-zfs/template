@@ -1,0 +1,15 @@
+# Template file for 'lazy-zfs'
+pkgname=lazy-zfs
+version=2026.12
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+depends="python3 sanoid"
+short_desc="LazyLinux ZFS root support, boot environments and maintenance services"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+
+do_install() {
+	vcopy "${FILESDIR}/rootfs/*" /
+}

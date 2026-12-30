@@ -1,0 +1,21 @@
+# Template file for 'sway-things'
+pkgname=sway-things
+version=${VERSION}
+revision=1
+build_style=cargo
+hostmakedepends="cargo pkg-config gettext"
+makedepends="gtk4-devel gtk4-layer-shell-devel pulseaudio-devel"
+short_desc="Settings manager for Sway and SwayFX"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/mowi12/sway-things"
+distfiles="https://github.com/mowi12/sway-things/archive/refs/tags/v${version}.tar.gz"
+checksum=${SHA256}
+
+do_build() {
+    PREFIX=/usr ./scripts/build.sh
+}
+
+do_install() {
+    PREFIX=/usr DESTDIR="${DESTDIR}" ./scripts/install.sh
+}

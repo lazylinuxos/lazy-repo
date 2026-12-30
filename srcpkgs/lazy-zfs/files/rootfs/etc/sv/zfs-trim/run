@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/lock /var/log
+exec 9>/run/lock/zfs-trim.lock
+flock -n 9 || exit 0
+while :; do
+    if zpool get -H -o value feature@trim zroot 2>/dev/null | grep -Eq '^(enabled|active)$'; then
+        printf '%s zfs-trim: starting\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/zfs-trim.log
+        zpool trim -w zroot >> /var/log/zfs-trim.log 2>&1 || true
+    fi
+    sleep 2592000
+done

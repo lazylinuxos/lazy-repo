@@ -1,0 +1,14 @@
+diff --git a/Makefile b/Makefile
+index 3c5deac..8f3c9f1 100644
+--- a/Makefile
++++ b/Makefile
+@@ -2,8 +2,8 @@
+
+ PKG_DEPS = x11 xext xpm libpulse libpulse-mainloop-glib gtk+-3.0
+-CFLAGS  += -DVERSION=\"$(VERSION)\" -D_DEFAULT_SOURCE $(shell pkg-config --cflags $(PKG_DEPS))
+-LDFLAGS += -lm $(shell pkg-config --libs $(PKG_DEPS))
++override CFLAGS  += -DVERSION=\"$(VERSION)\" -D_DEFAULT_SOURCE $(shell pkg-config --cflags $(PKG_DEPS))
++override LDFLAGS += -lm $(shell pkg-config --libs $(PKG_DEPS))
+ DESTDIR =
+ PREFIX = /usr/local
+ DEPFLAGS = -MMD -MP

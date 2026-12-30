@@ -1,0 +1,118 @@
+# Armenian translation for lightdm-gtk-greeter.
+msgid ""
+msgstr ""
+"Project-Id-Version: lightdm-gtk-greeter\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-06-07 14:28+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: LazyLinux\n"
+"Language-Team: Armenian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hy\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../src/lightdm-gtk-greeter.c:525
+#, c-format
+msgid "Warning: There is still %d user logged in."
+msgid_plural "Warning: There are still %d users logged in."
+msgstr[0] "Զգուշացում՝ դեռ %d օգտատեր է մուտք գործած։"
+msgstr[1] "Զգուշացում՝ դեռ %d օգտատերեր են մուտք գործած։"
+
+#: ../src/lightdm-gtk-greeter.c:1924
+msgid "Restart"
+msgstr "Վերագործարկել"
+
+#: ../src/lightdm-gtk-greeter.c:1925
+msgid "Are you sure you want to close all programs and restart the computer?"
+msgstr "Վստա՞հ եք, որ ցանկանում եք փակել բոլոր ծրագրերը և վերագործարկել համակարգիչը։"
+
+#: ../src/lightdm-gtk-greeter.c:1933
+msgid "Shut Down"
+msgstr "Անջատել"
+
+#: ../src/lightdm-gtk-greeter.c:1934
+msgid ""
+"Are you sure you want to close all programs and shut down the computer?"
+msgstr "Վստա՞հ եք, որ ցանկանում եք փակել բոլոր ծրագրերը և անջատել համակարգիչը։"
+
+#: ../src/lightdm-gtk-greeter.c:1948
+msgid "Unlock"
+msgstr "Ապակողպել"
+
+#: ../src/lightdm-gtk-greeter.c:1950 ../src/lightdm-gtk-greeter.glade.h:13
+msgid "Log In"
+msgstr "Մուտք գործել"
+
+#: ../src/lightdm-gtk-greeter.c:2139
+msgid "Failed to start session"
+msgstr "Չհաջողվեց մեկնարկել նստաշրջանը"
+
+#: ../src/lightdm-gtk-greeter.c:2269
+msgid "Other"
+msgstr "Այլ"
+
+#: ../src/lightdm-gtk-greeter.c:2286 ../src/lightdm-gtk-greeter.c:2623
+msgid "Guest Session"
+msgstr "Հյուրի նստաշրջան"
+
+#: ../src/lightdm-gtk-greeter.c:2500
+msgid "Your password is incorrect. Please try again."
+msgstr "Ձեր գաղտնաբառը սխալ է։ Խնդրում ենք կրկին փորձել։"
+
+#: ../src/lightdm-gtk-greeter.c:2507
+msgid "Failed to authenticate"
+msgstr "Չհաջողվեց իսկորոշել"
+
+#: ../src/lightdm-gtk-greeter.c:2631
+msgid "Other..."
+msgstr "Այլ..."
+
+#: ../src/lightdm-gtk-greeter.glade.h:1
+msgid "Suspend"
+msgstr "Քնեցնել"
+
+#: ../src/lightdm-gtk-greeter.glade.h:2
+msgid "Hibernate"
+msgstr "Խորը քուն"
+
+#: ../src/lightdm-gtk-greeter.glade.h:3
+msgid "Restart..."
+msgstr "Վերագործարկել..."
+
+#: ../src/lightdm-gtk-greeter.glade.h:4
+msgid "Shut Down..."
+msgstr "Անջատել..."
+
+#: ../src/lightdm-gtk-greeter.glade.h:5
+msgid "Large Text"
+msgstr "Խոշոր տառեր"
+
+#: ../src/lightdm-gtk-greeter.glade.h:6
+msgid "High Contrast"
+msgstr "Բարձր հակադրություն"
+
+#: ../src/lightdm-gtk-greeter.glade.h:7
+msgid "On Screen Keyboard"
+msgstr "Էկրանի ստեղնաշար"
+
+#: ../src/lightdm-gtk-greeter.glade.h:8
+msgid "Screen Reader"
+msgstr "Էկրանի ընթերցիչ"
+
+#: ../src/lightdm-gtk-greeter.glade.h:9
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#: ../src/lightdm-gtk-greeter.glade.h:10
+msgid "OK"
+msgstr "Լավ"
+
+#: ../src/lightdm-gtk-greeter.glade.h:11
+msgid "Enter your username"
+msgstr "Մուտքագրեք ձեր օգտանունը"
+
+#: ../src/lightdm-gtk-greeter.glade.h:12
+msgid "Enter your password"
+msgstr "Մուտքագրեք ձեր գաղտնաբառը"

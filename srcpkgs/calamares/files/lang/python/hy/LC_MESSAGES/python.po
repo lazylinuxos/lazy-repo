@@ -1,0 +1,364 @@
+# Armenian translation for Calamares Python modules.
+msgid ""
+msgstr ""
+"Project-Id-Version: calamares-python\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: LazyLinux\n"
+"Language-Team: Armenian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hy\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/modules/bootloader/main.py:46
+msgid "Install bootloader."
+msgstr "Տեղադրեք bootloader-ը:"
+
+#: src/modules/bootloader/main.py:671
+msgid "Failed to install grub, no partitions defined in global storage"
+msgstr "Չհաջողվեց տեղադրել grub-ը, գլոբալ պահեստում ոչ մի միջնորմ սահմանված չէ"
+
+#: src/modules/bootloader/main.py:931
+msgid "Bootloader installation error"
+msgstr "Bootloader-ի տեղադրման սխալ"
+
+#: src/modules/bootloader/main.py:932
+msgid "The bootloader could not be installed. The installation command <pre>{!s}</pre> returned error code {!s}."
+msgstr "Բեռնախցիկը չհաջողվեց տեղադրել: Տեղադրման հրամանը <pre>{!s}</pre> վերադարձրեց սխալի կոդը {!s}:"
+
+#: src/modules/displaymanager/main.py:525
+msgid "Cannot write LXDM configuration file"
+msgstr "Հնարավոր չէ գրել LXDM կազմաձևման ֆայլ"
+
+#: src/modules/displaymanager/main.py:526
+msgid "LXDM config file {!s} does not exist"
+msgstr "LXDM կազմաձևման ֆայլ {!s} գոյություն չունի"
+
+#: src/modules/displaymanager/main.py:614
+msgid "Cannot write LightDM configuration file"
+msgstr "Հնարավոր չէ գրել LightDM կազմաձևման ֆայլ"
+
+#: src/modules/displaymanager/main.py:615
+msgid "LightDM config file {!s} does not exist"
+msgstr "LightDM կազմաձևման ֆայլ {!s} գոյություն չունի"
+
+#: src/modules/displaymanager/main.py:700
+msgid "Cannot configure LightDM"
+msgstr "Հնարավոր չէ կարգավորել LightDM-ը"
+
+#: src/modules/displaymanager/main.py:701
+msgid "No LightDM greeter installed."
+msgstr "LightDM ողջունիչ տեղադրված չէ:"
+
+#: src/modules/displaymanager/main.py:732
+msgid "Cannot write SLIM configuration file"
+msgstr "Հնարավոր չէ գրել SLIM կազմաձևման ֆայլ"
+
+#: src/modules/displaymanager/main.py:733
+msgid "SLIM config file {!s} does not exist"
+msgstr "SLIM կազմաձևման ֆայլ {!s} գոյություն չունի"
+
+#: src/modules/displaymanager/main.py:956
+msgid "No display managers selected for the displaymanager module."
+msgstr "Ցուցադրման կառավարիչներ չեն ընտրվել displaymanager մոդուլի համար:"
+
+#: src/modules/displaymanager/main.py:957
+msgid "The displaymanagers list is empty or undefined in both globalstorage and displaymanager.conf."
+msgstr "Displaymanagers ցուցակը դատարկ է կամ սահմանված չէ ինչպես globalstorage-ում, այնպես էլ displaymanager.conf-ում:"
+
+#: src/modules/displaymanager/main.py:1044
+msgid "Display manager configuration was incomplete"
+msgstr "Ցուցադրման կառավարչի կազմաձևումը թերի էր"
+
+#: src/modules/dracut/main.py:29
+msgid "Creating initramfs with dracut."
+msgstr "Initramfs-ի ստեղծում dracut-ով։"
+
+#: src/modules/dracut/main.py:63
+msgid "Failed to run dracut"
+msgstr "Չհաջողվեց գործարկել dracut-ը"
+
+#: src/modules/dracut/main.py:64
+msgid "Dracut failed to run on the target with return code: {return_code}"
+msgstr "Dracut-ը չհաջողվեց գործարկել թիրախի վրա հետադարձ կոդով՝ {return_code}"
+
+#: src/modules/dummypython/main.py:35
+msgid "Dummy python job."
+msgstr "Կեղծ պիթոնի աշխատանք."
+
+#: src/modules/dummypython/main.py:37 src/modules/dummypython/main.py:104
+#: src/modules/dummypython/main.py:105
+msgid "Dummy python step {}"
+msgstr "Կեղծ python քայլ {}"
+
+#: src/modules/fstab/main.py:29
+msgid "Writing fstab."
+msgstr "Fstab գրելը."
+
+#: src/modules/fstab/main.py:382 src/modules/fstab/main.py:388
+#: src/modules/fstab/main.py:416 src/modules/initcpiocfg/main.py:267
+#: src/modules/initcpiocfg/main.py:271 src/modules/initramfscfg/main.py:85
+#: src/modules/initramfscfg/main.py:89 src/modules/localecfg/main.py:140
+#: src/modules/mount/main.py:344 src/modules/networkcfg/main.py:106
+#: src/modules/openrcdmcryptcfg/main.py:72
+#: src/modules/openrcdmcryptcfg/main.py:76 src/modules/rawfs/main.py:165
+msgid "Configuration Error"
+msgstr "Կազմաձևման սխալ"
+
+#: src/modules/fstab/main.py:383 src/modules/initramfscfg/main.py:86
+#: src/modules/mount/main.py:345 src/modules/openrcdmcryptcfg/main.py:73
+#: src/modules/rawfs/main.py:166
+msgid "No partitions are defined for <pre>{!s}</pre> to use."
+msgstr "<pre>{!s}</pre>-ի համար ոչ մի բաժանմունք սահմանված չէ:"
+
+#: src/modules/fstab/main.py:389 src/modules/initramfscfg/main.py:90
+#: src/modules/localecfg/main.py:141 src/modules/networkcfg/main.py:107
+#: src/modules/openrcdmcryptcfg/main.py:77
+msgid "No root mount point is given for <pre>{!s}</pre> to use."
+msgstr "<pre>{!s}</pre>-ի օգտագործման համար արմատային միացման կետ չի տրված:"
+
+#: src/modules/fstab/main.py:417
+msgid "No <pre>{!s}</pre> configuration is given for <pre>{!s}</pre> to use."
+msgstr "<pre>{!s}</pre>-ի օգտագործման համար <pre>{!s}</pre> կոնֆիգուրացիա չի տրված:"
+
+#: src/modules/grubcfg/main.py:30
+msgid "Configure GRUB."
+msgstr "Կարգավորել GRUB-ը:"
+
+#: src/modules/hwclock/main.py:26
+msgid "Setting hardware clock."
+msgstr "Սարքավորման ժամացույցի կարգավորում:"
+
+#: src/modules/initcpiocfg/main.py:27
+msgid "Configuring mkinitcpio."
+msgstr "Mkinitcpio-ի կարգավորում:"
+
+#: src/modules/initcpiocfg/main.py:268
+msgid "No partitions are defined for <pre>initcpiocfg</pre>."
+msgstr "<pre>initcpiocfg</pre>-ի համար բաժանումներ սահմանված չեն:"
+
+#: src/modules/initcpiocfg/main.py:272
+msgid "No root mount point for <pre>initcpiocfg</pre>."
+msgstr "<pre>initcpiocfg</pre>-ի արմատային ամրացման կետ չկա:"
+
+#: src/modules/initramfscfg/main.py:32
+msgid "Configuring initramfs."
+msgstr "Initramfs-ի կարգավորում:"
+
+#: src/modules/localecfg/main.py:31
+msgid "Configuring locales."
+msgstr "Տեղակայման կարգավորումներ:"
+
+#: src/modules/mkinitfs/main.py:27
+msgid "Creating initramfs with mkinitfs."
+msgstr "initramfs-ի ստեղծում mkinitfs-ով։"
+
+#: src/modules/mkinitfs/main.py:49
+msgid "Failed to run mkinitfs on the target"
+msgstr "Չհաջողվեց գործարկել mkinitfs-ը թիրախի վրա"
+
+#: src/modules/mkinitfs/main.py:50
+msgid "The exit code was {}"
+msgstr "Ելքի կոդը {} էր"
+
+#: src/modules/mount/main.py:43
+msgid "Mounting partitions."
+msgstr "Միջնապատերի տեղադրում:"
+
+#: src/modules/mount/main.py:171 src/modules/mount/main.py:207
+msgid "Internal error mounting zfs datasets"
+msgstr "Ներքին սխալ zfs տվյալների հավաքածուների տեղադրման ժամանակ"
+
+#: src/modules/mount/main.py:183
+msgid "Failed to import zpool"
+msgstr "Չհաջողվեց ներմուծել zpool-ը"
+
+#: src/modules/mount/main.py:199
+msgid "Failed to unlock zpool"
+msgstr "Չհաջողվեց ապակողպել zpool-ը"
+
+#: src/modules/mount/main.py:216 src/modules/mount/main.py:221
+msgid "Failed to set zfs mountpoint"
+msgstr "Չհաջողվեց սահմանել zfs-ի տեղադրման կետը"
+
+#: src/modules/mount/main.py:386
+msgid "zfs mounting error"
+msgstr "zfs-ի տեղադրման սխալ"
+
+#: src/modules/networkcfg/main.py:30
+msgid "Saving network configuration."
+msgstr "Ցանցի կոնֆիգուրացիայի պահպանում:"
+
+#: src/modules/openrcdmcryptcfg/main.py:26
+msgid "Configuring OpenRC dmcrypt service."
+msgstr "OpenRC dmcrypt ծառայության կարգավորում:"
+
+#: src/modules/packages/main.py:54 src/modules/packages/main.py:65
+#: src/modules/packages/main.py:75
+msgid "Install packages."
+msgstr "Տեղադրեք փաթեթներ."
+
+#: src/modules/packages/main.py:63
+msgid "Processing packages (%(count)d / %(total)d)"
+msgstr "Փաթեթների մշակում (%(count)d / %(total)d)"
+
+#: src/modules/packages/main.py:68
+msgid "Installing one package."
+msgid_plural "Installing %(num)d packages."
+msgstr[0] "Մեկ փաթեթի տեղադրում."
+msgstr[1] "%(num)d փաթեթների տեղադրում:"
+
+#: src/modules/packages/main.py:71
+msgid "Removing one package."
+msgid_plural "Removing %(num)d packages."
+msgstr[0] "Մեկ փաթեթի հեռացում:"
+msgstr[1] "%(num)d փաթեթների հեռացում:"
+
+#: src/modules/packages/main.py:775 src/modules/packages/main.py:787
+#: src/modules/packages/main.py:815
+msgid "Package Manager error"
+msgstr "Փաթեթի կառավարչի սխալ"
+
+#: src/modules/packages/main.py:776
+msgid "The package manager could not prepare updates. The command <pre>{!s}</pre> returned error code {!s}."
+msgstr "Փաթեթի կառավարիչը չկարողացավ թարմացումներ պատրաստել: <pre>{!s}</pre> հրամանը վերադարձրեց սխալի կոդը {!s}:"
+
+#: src/modules/packages/main.py:788
+msgid "The package manager could not update the system. The command <pre>{!s}</pre> returned error code {!s}."
+msgstr "Փաթեթի կառավարիչը չկարողացավ թարմացնել համակարգը: <pre>{!s}</pre> հրամանը վերադարձրեց սխալի կոդը {!s}:"
+
+#: src/modules/packages/main.py:816
+msgid "The package manager could not make changes to the installed system. The command <pre>{!s}</pre> returned error code {!s}."
+msgstr "Փաթեթի կառավարիչը չկարողացավ փոփոխություններ կատարել տեղադրված համակարգում: <pre>{!s}</pre> հրամանը վերադարձրեց սխալի կոդը {!s}:"
+
+#: src/modules/plymouthcfg/main.py:27
+msgid "Configure Plymouth theme"
+msgstr "Կարգավորեք Plymouth թեման"
+
+#: src/modules/rawfs/main.py:26
+msgid "Installing data."
+msgstr "Տվյալների տեղադրում:"
+
+#: src/modules/services-openrc/main.py:29
+msgid "Configure OpenRC services"
+msgstr "Կարգավորեք OpenRC ծառայությունները"
+
+#: src/modules/services-openrc/main.py:57
+msgid "Cannot add service {name!s} to run-level {level!s}."
+msgstr "Հնարավոր չէ ավելացնել {name!s} ծառայությունը գործարկման մակարդակի {level!s}-ին:"
+
+#: src/modules/services-openrc/main.py:59
+msgid "Cannot remove service {name!s} from run-level {level!s}."
+msgstr "Հնարավոր չէ հեռացնել {name!s} ծառայությունը գործարկման մակարդակից {level!s}:"
+
+#: src/modules/services-openrc/main.py:61
+msgid "Unknown service-action <code>{arg!s}</code> for service {name!s} in run-level {level!s}."
+msgstr "Անհայտ ծառայության գործողություն <code>{arg!s}</code> ծառայության {name!s} գործարկման մակարդակի {level!s} համար:"
+
+#: src/modules/services-openrc/main.py:93
+msgid "Cannot modify service"
+msgstr "Հնարավոր չէ փոփոխել ծառայությունը"
+
+#: src/modules/services-openrc/main.py:94
+msgid "<code>rc-update {arg!s}</code> call in chroot returned error code {num!s}."
+msgstr "<code>rc-update {arg!s}</code> զանգը chroot-ում վերադարձրեց {num!s} սխալի կոդը:"
+
+#: src/modules/services-openrc/main.py:101
+msgid "Target runlevel does not exist"
+msgstr "Թիրախային գործարկման մակարդակը գոյություն չունի"
+
+#: src/modules/services-openrc/main.py:102
+msgid "The path for runlevel {level!s} is <code>{path!s}</code>, which does not exist."
+msgstr "Գործող մակարդակի {level!s} ուղին <code>{path!s}</code> է, որը գոյություն չունի:"
+
+#: src/modules/services-openrc/main.py:110
+msgid "Target service does not exist"
+msgstr "Թիրախային ծառայություն գոյություն չունի"
+
+#: src/modules/services-openrc/main.py:111
+msgid "The path for service {name!s} is <code>{path!s}</code>, which does not exist."
+msgstr "Ծառայության {name!s} ուղին <code>{path!s}</code> է, որը գոյություն չունի:"
+
+#: src/modules/services-systemd/main.py:26
+msgid "Configure systemd units"
+msgstr "Կարգավորել համակարգային միավորները"
+
+#: src/modules/services-systemd/main.py:64
+msgid "Cannot modify unit"
+msgstr "Հնարավոր չէ փոփոխել միավորը"
+
+#: src/modules/services-systemd/main.py:65
+msgid "<code>systemctl {_action!s}</code> call in chroot returned error code {_exit_code!s}."
+msgstr "<code>systemctl {_action!s}</code> զանգը chroot-ում վերադարձրեց սխալի կոդը {_exit_code!s}:"
+
+#: src/modules/services-systemd/main.py:66
+msgid "Cannot {_action!s} systemd unit <code>{_name!s}</code>."
+msgstr "Հնարավոր չէ {_action!s} համակարգային միավոր <code>{_name!s}</code>:"
+
+#: src/modules/unpackfs/main.py:34
+msgid "Filling up filesystems."
+msgstr "Ֆայլային համակարգերի լրացում:"
+
+#: src/modules/unpackfs/main.py:255
+msgid "rsync failed with error code {}."
+msgstr "rsync-ը ձախողվեց {} սխալի կոդով:"
+
+#: src/modules/unpackfs/main.py:300
+msgid "Unpacking image {}/{}, file {}/{}"
+msgstr "Պատկերի ապափաթեթավորում {}/{}, ֆայլ {}/{}"
+
+#: src/modules/unpackfs/main.py:315
+msgid "Starting to unpack {}"
+msgstr "Սկսվում է փաթաթել {}"
+
+#: src/modules/unpackfs/main.py:324 src/modules/unpackfs/main.py:480
+msgid "Failed to unpack image \"{}\""
+msgstr "Չհաջողվեց բացել «{}» պատկերը"
+
+#: src/modules/unpackfs/main.py:443
+msgid "No mount point for root partition"
+msgstr "Արմատային բաժանման համար տեղադրման կետ չկա"
+
+#: src/modules/unpackfs/main.py:444
+msgid "globalstorage does not contain a \"rootMountPoint\" key."
+msgstr "globalstorage-ը չի պարունակում «rootMountPoint» բանալի:"
+
+#: src/modules/unpackfs/main.py:447
+msgid "Bad mount point for root partition"
+msgstr "Վատ ամրացման կետ արմատային բաժանման համար"
+
+#: src/modules/unpackfs/main.py:448
+msgid "rootMountPoint is \"{}\", which does not exist."
+msgstr "rootMountPoint-ը «{}» է, որը գոյություն չունի:"
+
+#: src/modules/unpackfs/main.py:452 src/modules/unpackfs/main.py:468
+#: src/modules/unpackfs/main.py:472 src/modules/unpackfs/main.py:478
+#: src/modules/unpackfs/main.py:515
+msgid "Bad unpackfs configuration"
+msgstr "Unpackfs-ի վատ կոնֆիգուրացիա"
+
+#: src/modules/unpackfs/main.py:453
+msgid "There is no configuration information."
+msgstr "Կազմաձևման մասին տեղեկատվություն չկա:"
+
+#: src/modules/unpackfs/main.py:469
+msgid "The filesystem for \"{}\" ({}) is not supported by your current kernel"
+msgstr "«{}» ({}) ֆայլային համակարգը չի աջակցվում ձեր ընթացիկ միջուկի կողմից"
+
+#: src/modules/unpackfs/main.py:473
+msgid "The source filesystem \"{}\" does not exist"
+msgstr "Աղբյուրի ֆայլային համակարգը «{}» գոյություն չունի"
+
+#: src/modules/unpackfs/main.py:479
+msgid "Failed to find unsquashfs, make sure you have the squashfs-tools package installed."
+msgstr "Չհաջողվեց գտնել unsquashfs, համոզվեք, որ դուք ունեք squashfs-tools փաթեթը տեղադրված:"
+
+#: src/modules/unpackfs/main.py:516
+msgid "The destination \"{}\" in the target system is not a directory"
+msgstr "Թիրախային համակարգում «{}» նպատակակետը գրացուցակ չէ"
+
+#: src/modules/zfshostid/main.py:27
+msgid "Copying zfs generated hostid."
+msgstr "Պատճենելով zfs-ը ստեղծվել է հոստիդ:"
+

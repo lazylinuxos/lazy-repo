@@ -1,6 +1,6 @@
 # Template file for 'sway-things'
 pkgname=sway-things
-version=0.13.0
+version=0.15.0
 revision=1
 build_style=cargo
 hostmakedepends="cargo pkg-config gettext"
@@ -10,7 +10,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/mowi12/sway-things"
 distfiles="https://github.com/mowi12/sway-things/archive/refs/tags/v${version}.tar.gz"
-checksum=d0bd9e4d4f92f0a975a5e07040e33bc7090b5fb696696731c82b1c77b966193a
+checksum=3f102a1db257357f05e1619d717f746d2fa4620a3a7c72078e4551937394d8e4
 
 do_build() {
     PREFIX=/usr ./scripts/build.sh

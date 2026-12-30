@@ -1,0 +1,5 @@
+Optional dependencies:
+
+* `WindowMaker` X11 window manager with a NEXTSTEP look and feel
+* `wlmaker` Wayland compositor inspired by WindowMaker
+* `picom` Lightweight compositor for X11

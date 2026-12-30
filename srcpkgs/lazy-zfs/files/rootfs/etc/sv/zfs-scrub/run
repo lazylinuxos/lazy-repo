@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/lock /var/log
+exec 9>/run/lock/zfs-scrub.lock
+flock -n 9 || exit 0
+while :; do
+    printf '%s zfs-scrub: starting\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/zfs-scrub.log
+    zpool scrub -w zroot >> /var/log/zfs-scrub.log 2>&1 || true
+    sleep 604800
+done

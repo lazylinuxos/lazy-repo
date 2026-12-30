@@ -2,5 +2,5 @@
 vt = 1
 
 [default_session]
-command = "env LIBSEAT_BACKEND=logind DMS_VOID=1 dms-greeter --command mango -C /etc/greetd/mango.conf --cache-dir /var/cache/dms-greeter"
+command = "/bin/sh -c 'set -a; [ ! -r /etc/locale.conf ] || . /etc/locale.conf; exec env LIBSEAT_BACKEND=logind DMS_VOID=1 dms-greeter --command mango -C /etc/greetd/mango.conf --cache-dir /var/cache/dms-greeter'"
 user = "_greeter"

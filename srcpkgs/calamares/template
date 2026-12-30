@@ -1,7 +1,7 @@
 # Template file for 'calamares'
 pkgname=calamares
 version=3.4.3
-revision=2
+revision=3
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
  -DCMAKE_INSTALL_LIBDIR=lib -DWITH_PYTHONQT:BOOL=ON -DINSTALL_CONFIG:BOOL=ON
@@ -27,6 +27,10 @@ checksum=144cbbf6bdcebfb21685950db4f0777218519df095f62f4aa392f28348110d18
 pre_configure() {
 	vsed -i 's/services-systemd/services-runit/g' settings.conf
 	vsed -i 's|Exec=sh -c "pkexec calamares"|Exec=sudo -E calamares|' calamares.desktop
+	mkdir -p lang/python/hy/LC_MESSAGES
+	cp "${FILESDIR}/lang/calamares_hy.ts" lang/calamares_hy.ts
+	cp "${FILESDIR}/lang/python/hy/LC_MESSAGES/python.po" lang/python/hy/LC_MESSAGES/python.po
+	vsed -i 's/^set( _tx_complete /set( _tx_complete hy /' CMakeLists.txt
 }
 
 post_install() {
