@@ -1,0 +1,157 @@
+wdmLogin: the background fills each monitor
+
+The background image was scaled to the first Xinerama head and set on
+the root window, so X tiled it from the origin: a second monitor showed
+the left edge of the picture again, cut at the first monitor's size.
+Each head now gets the whole image filled to its own size and place
+(the "fill" mode of the desktop wallpaper), cloned heads share one
+scaled copy, and gradients span the root window.
+
+--- a/src/wdmLogin/Login.c
++++ b/src/wdmLogin/Login.c
+@@ -1569,10 +1569,43 @@
+ 	return 0;
+ }
+ 
++/* The image scaled to cover width x height keeping its aspect ratio, the
++ * center kept: the "fill" mode of the desktop (big-wm-wallpaper). */
++static RImage *
++coverImage(RImage * image, unsigned width, unsigned height)
++{
++	double sx = (double) width / image->width;
++	double sy = (double) height / image->height;
++	double sc = sx > sy ? sx : sy;
++	unsigned w = (unsigned) (image->width * sc + 0.5);
++	unsigned h = (unsigned) (image->height * sc + 0.5);
++	RImage *tmp, *crop;
++
++	if(w < width)
++		w = width;
++	if(h < height)
++		h = height;
++	tmp = RSmoothScaleImage(image, w, h);
++	if(tmp == NULL || (w == width && h == height))
++		return tmp;
++	crop = RGetSubImage(tmp, (w - width) / 2, (h - height) / 2,
++			width, height);
++	RReleaseImage(tmp);
++	return crop;
++}
++
++/* The root window holds every monitor: each one gets the whole image
++ * filled to its own size and place, not a copy of the first one tiled. */
+ static RImage *
+ loadBGpixmap(RContext * rcontext)
+ {
+-	RImage *image, *tmp;
++	RImage *image, *bg, *part = NULL;
++	RColor black = { 0, 0, 0, 255 };
++	XRectangle *heads, root;
++	int count = 0, i;
++#ifdef HAVE_XINERAMA
++	XineramaScreenInfo *xine = NULL;
++#endif
+ 
+ 	image = RLoadImage(rcontext, bgOption, 0);
+ 	if(image == NULL)
+@@ -1581,39 +1614,63 @@
+ 			ProgName, bgOption);
+ 		return NULL;
+ 	}
++	root.x = root.y = 0;
++	root.width = DisplayWidth(rcontext->dpy, rcontext->screen_number);
++	root.height = DisplayHeight(rcontext->dpy, rcontext->screen_number);
++	heads = &root;
++#ifdef HAVE_XINERAMA
++	if(XineramaIsActive(rcontext->dpy))
++		xine = XineramaQueryScreens(rcontext->dpy, &count);
++	if(xine != NULL && count > 0)
+ 	{
+-		/* scale to cover the screen keeping the aspect ratio, then
+-		 * crop the center (wallpapers are rarely the screen ratio) */
+-		double sx = (double) screen.size.width / image->width;
+-		double sy = (double) screen.size.height / image->height;
+-		double sc = sx > sy ? sx : sy;
+-		unsigned w = (unsigned) (image->width * sc + 0.5);
+-		unsigned h = (unsigned) (image->height * sc + 0.5);
+-
+-		if(w < screen.size.width)
+-			w = screen.size.width;
+-		if(h < screen.size.height)
+-			h = screen.size.height;
+-		tmp = RSmoothScaleImage(image, w, h);
+-		if(tmp != NULL && (w != screen.size.width || h != screen.size.height))
++		heads = calloc(count, sizeof(XRectangle));
++		for(i = 0; heads != NULL && i < count; i++)
+ 		{
+-			RImage *crop = RGetSubImage(tmp,
+-					(w - screen.size.width) / 2,
+-					(h - screen.size.height) / 2,
+-					screen.size.width, screen.size.height);
+-			RReleaseImage(tmp);
+-			tmp = crop;
++			heads[i].x = xine[i].x_org;
++			heads[i].y = xine[i].y_org;
++			heads[i].width = xine[i].width;
++			heads[i].height = xine[i].height;
+ 		}
+ 	}
+-	if(tmp == NULL)
+-	{
+-		WDMError("%s could not resize bg image %s\n",
+-			ProgName, bgOption);
+-		RReleaseImage(image);
+-		return NULL;
++	if(xine != NULL)
++		XFree(xine);
++	if(heads == NULL)
++		heads = &root;
++#endif
++	if(heads == &root)
++		count = 1;
++
++	bg = RCreateImage(root.width, root.height, False);
++	if(bg != NULL)
++		RClearImage(bg, &black);
++	for(i = 0; bg != NULL && i < count; i++)
++	{
++		/* cloned monitors share one scaled copy */
++		if(part == NULL || part->width != heads[i].width ||
++		   part->height != heads[i].height)
++		{
++			if(part != NULL)
++				RReleaseImage(part);
++			part = coverImage(image, heads[i].width, heads[i].height);
++		}
++		if(part == NULL)
++		{
++			RReleaseImage(bg);
++			bg = NULL;
++			break;
++		}
++		RCopyArea(bg, part, 0, 0, part->width, part->height,
++			heads[i].x, heads[i].y);
+ 	}
++	if(part != NULL)
++		RReleaseImage(part);
++	if(heads != &root)
++		free(heads);
+ 	RReleaseImage(image);
+-	return tmp;
++	if(bg == NULL)
++		WDMError("%s could not resize bg image %s\n",
++			ProgName, bgOption);
++	return bg;
+ }
+ 
+ static RColor **
+@@ -1690,7 +1747,8 @@
+ 		colors[i]->green = color.green >> 8;
+ 		colors[i]->blue = color.blue >> 8;
+ 	}
+-	image = RRenderMultiGradient(screen.size.width, screen.size.height,
++	/* one gradient across the root window, as the desktop draws it */
++	image = RRenderMultiGradient(WMScreenWidth(scr), WMScreenHeight(scr),
+ 				     colors, style);
+ 	freemem(num_colors, colors);
+ 	return image;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=XSession
+Name=WindowMaker
+Comment=WindowMaker on XLibre with wmake-zones and wmpulsemixer
+Exec=/usr/bin/lazy-windowmaker-x11-session
+TryExec=wmaker
+DesktopNames=WindowMaker

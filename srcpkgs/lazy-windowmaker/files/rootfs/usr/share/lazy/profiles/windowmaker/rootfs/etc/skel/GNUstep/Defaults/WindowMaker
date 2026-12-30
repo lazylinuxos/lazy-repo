@@ -1,0 +1,35 @@
+{
+  PixmapPath = (
+    "~/GNUstep/Library/WindowMaker/Pixmaps",
+    "~/GNUstep/Library/WindowMaker/Backgrounds",
+    "/usr/share/backgrounds",
+    "/usr/share/WindowMaker/Pixmaps",
+    "/usr/share/pixmaps"
+  );
+  IconPath = (
+    "~/GNUstep/Library/Icons",
+    "/usr/share/WindowMaker/Icons",
+    "/usr/share/WindowMaker/Pixmaps",
+    "/usr/share/icons/hicolor/64x64/apps",
+    "/usr/share/icons/hicolor/scalable/apps",
+    "/usr/share/pixmaps"
+  );
+  WindowPlacement = center;
+  MoveDisplay = center;
+  CycleWorkspaces = YES;
+  WorkspaceNameDisplayPosition = bottom;
+  MouseWheelAction = SwitchWindows;
+  AntialiasedText = YES;
+  WindowSnapping = NO;
+  NoWindowOverDock = YES;
+  DbClickFullScreen = NO;
+  HotCorners = NO;
+  IconSize = 48;
+  DoubleClickTime = 300;
+  AutoFocus = YES;
+  FocusFollowsMouse = NO;
+  RaiseDelay = 600;
+  SaveSessionOnExit = YES;
+  SaveWorkspaceState = YES;
+  WorkspaceBack = (fill, "/usr/share/backgrounds/lazylinux_bg.png");
+}

@@ -1,32 +1,39 @@
 # Template file for 'wlmaker'
 pkgname=wlmaker
-version=0.8.1
+version=0.8.1.96
 revision=1
 build_style=cmake
-configure_args="-DCMAKE_BUILD_TYPE=None -Dconfig_DEBUG=OFF
- -Dconfig_OPTIM=OFF -Wno-dev"
-hostmakedepends="doxygen git pkg-config flex"
-makedepends="wayland-protocols cairo-devel libxkbcommon-devel libxdg-basedir-devel
- wlroots0.19-devel xorg-server-xwayland ncurses-devel"
-depends="bash"
-short_desc="Wayland compositor inspired by WindowMaker"
+configure_args="-DCMAKE_BUILD_TYPE=None -Dconfig_DEBUG=OFF -Dconfig_OPTIM=ON"
+hostmakedepends="cmake pkgconf gettext wayland-protocols bison flex"
+makedepends="cairo-devel glib-devel libglvnd-devel libinput-devel librsvg-devel
+ pulseaudio-devel libxcb-devel libxdg-basedir-devel libxkbcommon-devel
+ ncurses-devel pixman-devel wayland-devel wlroots0.20-devel
+ xorg-server-xwayland wmake-zones"
+depends="cairo glib glibc hicolor-icon-theme libglvnd libinput librsvg
+ libpulseaudio libxcb libxdg-basedir libxkbcommon ncurses pixman wayland
+ wlroots0.20 xorg-server-xwayland"
+short_desc="Wayland compositor inspired by WindowMaker (Big WindowMaker fixes)"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
-license="Apache-2.0"
-homepage="https://github.com/phkaeser/wlmaker"
-distfiles="https://github.com/phkaeser/wlmaker/releases/download/v${version}/wlmaker-${version}.tar.gz"
-checksum=aa7c23b6ea501df412101aaaa022576f05eefa56bdde33c0f6eb6d34aa5a2389
+license="Apache-2.0, BSD-3-Clause"
+homepage="https://github.com/lazylinuxos/wlmaker"
+distfiles="https://github.com/lazylinuxos/wlmaker/archive/0d5330b99ade38ed409d327cf7001e31ba9ba85e.tar.gz
+ https://github.com/phkaeser/libbase/archive/c64929f728804af44b1a06d6492efd5122465461.tar.gz>libbase.tar.gz
+ https://github.com/benhoyt/inih/archive/26254ee9de7681f8825433415443e7116ff24b98.tar.gz>inih.tar.gz"
+checksum="dad08836b7e2fd62e4d430d3c7e052c104234ca379dc9d3374b93cff06661137
+ 14725a7acc1540ad021bedc6ba8c597d233cbc3784f84d4ec28c3740cd7c0892
+ c74d39d84755c54a1a546a282b3cfe12dace521c68ea4342f8582c961aff6fd0"
+skip_extraction="libbase.tar.gz inih.tar.gz"
+make_check=no
 
 post_extract() {
-	for i in "${wrksrc}"/CMakeLists.txt "${wrksrc}"/submodules/libbase/CMakeLists.txt; do
-		msg_normal "Patching: $i\n"
-		sed -i -e 's/^\s*ELSE\s*(config_OPTIM)$/  ELSEIF (config_DEBUG)/' "$i"
-	done
+	vsrcextract -C "${wrksrc}/submodules/libbase" "libbase.tar.gz"
+	vsrcextract -C "${wrksrc}/submodules/inih" "inih.tar.gz"
 }
 
-post_install() {
-	vmkdir usr/share/doc/${pkgname}
-	vcopy etc/*.plist usr/share/doc/${pkgname}
+pre_configure() {
+	export CFLAGS="${CFLAGS} -DWLMAKER_INSTALLED_ONLY"
+}
 
-	# Remove Debian-specific wrapper
-	rm -f ${DESTDIR}/usr/bin/wrap-wlmaker.sh
+do_install() {
+	DESTDIR="${DESTDIR}" cmake --install build --prefix /usr
 }

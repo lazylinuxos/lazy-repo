@@ -7,9 +7,9 @@ lang=${lang%%.*}
 
 usage() {
     if [ "$lang" = "hy" ]; then
-        echo "օգտագործում՝ lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia>" >&2
+        echo "օգտագործում՝ lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia|windowmaker>" >&2
     else
-        echo "usage: lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia>" >&2
+        echo "usage: lazy-switch <xfce|oxwm|skarwm-anush|sonicde|mango-dms|umbriel-noctalia|windowmaker>" >&2
     fi
     exit 2
 }
@@ -20,6 +20,7 @@ case "$profile" in
     sonicde) dm_pkg=lazy-sddm ;;
     mango-dms) dm_pkg=lazy-greetd-dms ;;
     umbriel-noctalia) dm_pkg=lazy-greetd-noctalia ;;
+    windowmaker) dm_pkg=lazy-wdm ;;
     *) usage ;;
 esac
 

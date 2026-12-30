@@ -1,0 +1,233 @@
+From: Rafael Ruscher <rruscher@gmail.com>
+Subject: [PATCH] wdm: automatic login of an installed system
+
+wdmAutoLoginFile names a root-owned file with one user name. That user is
+logged in on the first greeting of a local display since boot, through the
+PAM service "wdm-autologin", which asks for no password, in the session the
+user chose last. Any other file, account or display gets the login window.
+
+The mark of the first greeting is left on every boot, so turning the
+autologin on in a running system does not act on the next logout.
+---
+--- a/include/dm.h
++++ b/include/dm.h
+@@ -274,6 +274,7 @@
+ 	/* add new fields below this line, and preferably at the end */
+ 	Boolean		allow_null_passwd; /* allow null password on login */
+ 	Boolean		allow_root_login; /* allow direct root login */
++	const char	*pam_service;	/* PAM service (NULL: "wdm") */
+ };
+ 
+ /* setgroups is not covered by POSIX, arg type varies */
+--- a/include/wdmusers.h
++++ b/include/wdmusers.h
+@@ -48,4 +48,8 @@
+ int WDMSaveLastUser(const char *statedir, const char *user);
+ char *WDMLoadLastUser(const char *statedir);
+ 
++/* User named by the autologin file: one line, in a regular file that belongs
++ * to "owner" and that nobody else can write.  NULL for anything else. */
++char *WDMReadAutoLoginUser(const char *path, uid_t owner);
++
+ #endif /* _WDMUSERS_H */
+--- a/src/libwdm/users.c
++++ b/src/libwdm/users.c
+@@ -293,3 +293,28 @@
+ 	buf[strcspn(buf, "\r\n")] = '\0';
+ 	return WDMValidUserName(buf) ? xstrdup(buf) : NULL;
+ }
++
++char *WDMReadAutoLoginUser(const char *path, uid_t owner)
++{
++	char buf[128];
++	struct stat st;
++	size_t end;
++	ssize_t n = -1;
++	int fd;
++
++	fd = open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
++	if (fd < 0)
++		return NULL;
++	if (fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_uid == owner &&
++	    !(st.st_mode & (S_IWGRP | S_IWOTH)))
++		n = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (n <= 0)
++		return NULL;
++	buf[n] = '\0';
++	end = strcspn(buf, "\n");
++	if ((ssize_t)end + (buf[end] == '\n') != n)
++		return NULL;
++	buf[end] = '\0';
++	return WDMValidUserName(buf) ? xstrdup(buf) : NULL;
++}
+--- a/src/wdm/Greet.c
++++ b/src/wdm/Greet.c
+@@ -105,6 +105,7 @@
+ #include <ctype.h>
+ #include <errno.h>
+ #include <pwd.h>
++#include <shadow.h>
+ #include <time.h>
+ #include <wdmfaillock.h>
+ #include <unistd.h>
+@@ -120,6 +121,8 @@
+ #include <sys/stat.h>
+ 
+ #include <wdmlib.h>
++#include <wdmsessions.h>
++#include <wdmusers.h>
+ 
+ extern Display  *dpy;
+ 
+@@ -137,6 +140,7 @@
+ extern int   wdmAnimations;
+ extern int   wdmUserList;
+ extern int   wdmAutoLogin;
++extern char *wdmAutoLoginFile;
+ extern char *wdmRunDir;
+ extern char *wdmLocale;
+ extern char *wdmLoginConfig;
+@@ -442,22 +446,16 @@
+ }
+ 
+ /*
+- * wdmAutoLogin: the first greeting on a display since boot logs
+- * wdmDefaultUser in with wdmDefaultPasswd, through Verify (PAM) as a typed
+- * login would, in the default session, without the login window (the live
+- * session of a distribution). A mark in wdmRunDir (a tmpfs, emptied on
+- * boot) makes it happen once: after a logout or a crashed session the
+- * window shows, so a failing session cannot loop. Returns True when the
+- * user was verified.
++ * True for the first greeting of a display since boot. The mark in wdmRunDir
++ * (a tmpfs, emptied on boot) is left even when no autologin is configured:
++ * turning it on in a running system must not log anybody in at the next
++ * logout, and a failing session cannot loop.
+  */
+-static int AutoLogin (struct display *d, struct greet_info *greet,
+-                      struct verify_info *verify)
++static int FirstGreeting (struct display *d)
+ {
+     char mark[PATH_MAX];
+     int fd;
+ 
+-    if (!wdmAutoLogin || !wdmDefaultUser || !*wdmDefaultUser)
+-        return False;
+     if (!wdmRunDir || !*wdmRunDir)
+         return False;
+     if (mkdir (wdmRunDir, 0755) != 0 && errno != EEXIST)
+@@ -467,19 +465,79 @@
+     if (fd < 0)
+         return False;           /* done before (or cannot be marked) */
+     close (fd);
++    return True;
++}
++
++/* The user of wdmAutoLoginFile, on a local display. An account without a
++ * password in shadow is refused: it is locked, or a server (LDAP) knows whether
++ * it is. The PAM service refuses root, system and expired accounts and those
++ * without a login shell. */
++static char *AutoLoginUser (struct display *d)
++{
++    struct spwd *sp;
++    char *user;
++
++    if (d->displayType.location != Local)
++        return NULL;
++    if (!wdmAutoLoginFile || access (wdmAutoLoginFile, F_OK) != 0)
++        return NULL;
++    user = WDMReadAutoLoginUser (wdmAutoLoginFile, 0);
++    if (!user) {
++        WDMError ("%s ignored: not a root file naming one user\n",
++                  wdmAutoLoginFile);
++        return NULL;
++    }
++    sp = getspnam (user);
++    if (!sp || !sp->sp_pwdp || strchr ("!*", sp->sp_pwdp[0])) {
++        WDMError ("autologin of %s refused: no password in shadow\n", user);
++        free (user);
++        return NULL;
++    }
++    return user;
++}
++
++/*
++ * The first greeting on a display since boot opens a session without the
++ * login window, in one of two ways:
++ * - wdmAutoLogin (the live session of a distribution): wdmDefaultUser with
++ *   wdmDefaultPasswd, through Verify (PAM) as a typed login would, in the
++ *   default session;
++ * - wdmAutoLoginFile (an installed system): the user it names, without a
++ *   password, through the PAM service "wdm-autologin", in the session that
++ *   user chose last.
++ * Returns True when the user was verified.
++ */
++static int AutoLogin (struct display *d, struct greet_info *greet,
++                      struct verify_info *verify)
++{
++    char *user;
++
++    if (!FirstGreeting (d))
++        return False;
++
++    if (wdmAutoLogin && wdmDefaultUser && *wdmDefaultUser) {
++        snprintf (name, sizeof (name), "%s", wdmDefaultUser);
++        snprintf (password, sizeof (password), "%s",
++                  wdmDefaultPasswd ? wdmDefaultPasswd : "");
++        greet->string = NULL;   /* wdmDefaultSession (verify.c) */
++    } else if ((user = AutoLoginUser (d)) != NULL) {
++        snprintf (name, sizeof (name), "%s", user);
++        password[0] = '\0';
++        greet->string = WDMLoadUserSession (wdmSessionStateDir, user);
++        greet->pam_service = "wdm-autologin";
++        free (user);
++    } else
++        return False;
+ 
+-    snprintf (name, sizeof (name), "%s", wdmDefaultUser);
+-    snprintf (password, sizeof (password), "%s",
+-              wdmDefaultPasswd ? wdmDefaultPasswd : "");
+     greet->name = name;
+     greet->password = password;
+-    greet->string = NULL;       /* wdmDefaultSession (verify.c) */
+     if (Verify (d, greet, verify)) {
+         WDMInfo ("autologin of %s on %s\n", name, d->name);
+         return True;
+     }
+     WDMError ("autologin of %s on %s failed\n", name, d->name);
+     memset (password, 0, CREDENTIAL_LEN);
++    greet->pam_service = NULL;
+     return False;
+ }
+ 
+--- a/src/wdm/resource.c
++++ b/src/wdm/resource.c
+@@ -106,6 +106,7 @@
+ char	*wdmRunDir;		/* runtime state (failed session notices) */
+ int_resource	wdmUserList;	/* wdmLogin shows a list of the users */
+ int_resource	wdmAutoLogin;	/* first greeting logs wdmDefaultUser in */
++char	*wdmAutoLoginFile;	/* names the user the first greeting logs in */
+ 
+ # define DM_STRING	0
+ # define DM_INT		1
+@@ -420,6 +421,8 @@
+ 				"true"} ,
+ { "wdmAutoLogin",	"WdmAutoLogin",	DM_BOOL,	&wdmAutoLogin.c,
+ 				"false"} ,
++{ "wdmAutoLoginFile",	"WdmAutoLoginFile",	DM_STRING,	&wdmAutoLoginFile,
++				""} ,
+ };
+ 
+ # define NUM_WDM_RESOURCES	(sizeof wdmResources/\
+--- a/src/wdm/verify.c
++++ b/src/wdm/verify.c
+@@ -537,7 +537,8 @@
+ 
+ 	PAM_password = greet->password;
+ 	PAM_messages[0] = '\0';
+-	pam_error = pam_start("wdm", greet->name, &PAM_conversation, pamhp);
++	pam_error = pam_start(greet->pam_service ? greet->pam_service : "wdm",
++			      greet->name, &PAM_conversation, pamhp);
+ 	PAM_BAIL;
+ 	pam_error = pam_set_item(*pamhp, PAM_TTY, d->name);
+ 	PAM_BAIL;

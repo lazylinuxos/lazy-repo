@@ -1,0 +1,27 @@
+diff --git a/submodules/libbase/src/subprocess.c b/submodules/libbase/src/subprocess.c
+index 7979412..23a566c 100644
+--- a/submodules/libbase/src/subprocess.c
++++ b/submodules/libbase/src/subprocess.c
+@@ -553,8 +553,9 @@ void _subprocess_child(
+         bs_log(BS_ERROR | BS_ERRNO, "Failed execvp(%s, %p)",
+                subprocess_ptr->file_ptr, subprocess_ptr->argv_ptr);
+     }
+-    // We only get here on error, and cannot do anything about.
+-    abort();
++    // We only get here on error. Exits as a shell does when it cannot run the
++    // command: abort() would be recorded as a crash of the calling program.
++    _exit(127);
+ }
+ 
+ /* ------------------------------------------------------------------------- */
+@@ -967,8 +968,8 @@ void test_nonexisting(bs_test_t *test_ptr)
+         // Don't busy-loop -- just wait a little.
+         poll(NULL, 0, 10);
+     }
+-    BS_TEST_VERIFY_EQ(test_ptr, INT_MIN, exit_status);
+-    BS_TEST_VERIFY_EQ(test_ptr, SIGABRT, signal_number);
++    BS_TEST_VERIFY_EQ(test_ptr, 127, exit_status);
++    BS_TEST_VERIFY_EQ(test_ptr, 0, signal_number);
+ 
+     int fd;
+     bs_subprocess_get_fds(sp_ptr, NULL, NULL, &fd);

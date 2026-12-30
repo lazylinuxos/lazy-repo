@@ -1,0 +1,16 @@
+diff --git a/submodules/libbase/src/subprocess.c b/submodules/libbase/src/subprocess.c
+index cab45aa..7979412 100644
+--- a/submodules/libbase/src/subprocess.c
++++ b/submodules/libbase/src/subprocess.c
+@@ -940,7 +940,7 @@ void test_hang(bs_test_t *test_ptr)
+     BS_TEST_VERIFY_NEQ(test_ptr, NULL, sp_ptr);
+     BS_TEST_VERIFY_TRUE(test_ptr, bs_subprocess_start(sp_ptr));
+ 
+-    int exit_status, signal_number;
++    int exit_status = 0, signal_number = 0;
+     BS_TEST_VERIFY_FALSE(
+         test_ptr,
+         bs_subprocess_terminated(sp_ptr, &exit_status, &signal_number));
+-- 
+2.56.0
+

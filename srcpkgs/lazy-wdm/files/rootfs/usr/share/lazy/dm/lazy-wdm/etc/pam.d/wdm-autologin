@@ -1,0 +1,7 @@
+#%PAM-1.0
+auth        requisite   pam_nologin.so
+auth        sufficient  pam_permit.so
+account     include     system-login
+password    include     system-login
+session     include     system-login
+-session    optional    pam_gnome_keyring.so auto_start

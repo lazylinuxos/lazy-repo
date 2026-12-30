@@ -1,0 +1,8 @@
+{
+  "nare.Nare" = {
+    Icon = "terminal.png";
+  };
+  "thunar.Thunar" = {
+    Icon = "file-manager.png";
+  };
+}

@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+
+export XDG_CURRENT_DESKTOP=WindowMaker
+export XDG_SESSION_DESKTOP=WindowMaker
+export DESKTOP_SESSION=lazy-windowmaker
+unset WAYLAND_DISPLAY
+export GTK_THEME=TwoStepsBack
+
+if [ -r /etc/locale.conf ]; then
+    set -a
+    . /etc/locale.conf
+    set +a
+fi
+
+zones_pid=
+mixer_pid=
+dock_pid=
+xsettings_pid=
+cleanup() {
+    [ -n "$zones_pid" ] && kill "$zones_pid" 2>/dev/null || true
+    [ -n "$mixer_pid" ] && kill "$mixer_pid" 2>/dev/null || true
+    [ -n "$dock_pid" ] && kill "$dock_pid" 2>/dev/null || true
+    [ -n "$xsettings_pid" ] && kill "$xsettings_pid" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
+if command -v wmake-zones >/dev/null 2>&1; then
+    wmake-zones >/dev/null 2>&1 &
+    zones_pid=$!
+fi
+if command -v wmpulsemixer >/dev/null 2>&1; then
+    wmpulsemixer -w >/dev/null 2>&1 &
+    mixer_pid=$!
+fi
+if command -v big-wm-tabbed-dock >/dev/null 2>&1; then
+    big-wm-tabbed-dock >/dev/null 2>&1 &
+    dock_pid=$!
+fi
+if command -v xsettingsd >/dev/null 2>&1 && [ -r "$HOME/.config/xsettingsd/xsettingsd.conf" ]; then
+    xsettingsd -c "$HOME/.config/xsettingsd/xsettingsd.conf" >/dev/null 2>&1 &
+    xsettings_pid=$!
+fi
+if command -v wmsetbg >/dev/null 2>&1 && [ -r /usr/share/backgrounds/lazylinux_bg.png ]; then
+    wmsetbg -s /usr/share/backgrounds/lazylinux_bg.png >/dev/null 2>&1 || true
+fi
+
+wmaker &
+wm_pid=$!
+wait "$wm_pid"
+status=$?
+cleanup
+exit "$status"

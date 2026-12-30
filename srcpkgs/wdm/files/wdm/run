@@ -1,2 +1,4 @@
 #!/bin/sh
-exec /usr/bin/wdm
+
+exec 2>&1
+exec /usr/bin/wdm -nodaemon

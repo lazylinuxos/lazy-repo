@@ -1,0 +1,19 @@
+(
+  (Terminal, EXEC, "nare"),
+  (Files, EXEC, "Thunar"),
+  ("Run...", EXEC, "rofi -show run"),
+  (
+    "Window organization",
+    ("Zones on/off", EXEC, "wmake-zones zones toggle"),
+    ("Auto Tiling on/off", EXEC, "wmake-zones autotile toggle"),
+    ("Choose a zone", EXEC, "wmake-zones picker"),
+    ("Next layout", EXEC, "wmake-zones layout next"),
+    ("Arrange windows now", EXEC, "wmake-zones arrange"),
+    ("Restore windows", EXEC, "wmake-zones restore-all"),
+    ("Preferences...", EXEC, "wmake-zones-prefs")
+  ),
+  (Refresh, REFRESH),
+  ("Save session", SAVE_SESSION),
+  ("Clear session", CLEAR_SESSION),
+  (Exit, EXIT)
+)

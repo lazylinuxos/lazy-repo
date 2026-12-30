@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=wlmaker (Wayland)
+Comment=Experimental Wayland session using wlmaker
+Exec=/usr/bin/lazy-windowmaker-wayland-session
+TryExec=wlmaker
+DesktopNames=wlmaker

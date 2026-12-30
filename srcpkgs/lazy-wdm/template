@@ -1,0 +1,14 @@
+# Template file for 'lazy-wdm'
+pkgname=lazy-wdm
+version=2026.12
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+depends="wdm lazy-common-config"
+short_desc="WDM display manager configuration for LazyLinux WindowMaker"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+do_install() {
+	vcopy "${FILESDIR}/rootfs/*" /
+}

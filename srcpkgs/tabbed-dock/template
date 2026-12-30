@@ -1,0 +1,24 @@
+# Template file for 'tabbed-dock'
+pkgname=tabbed-dock
+version=0.4.5
+revision=1
+build_style=meson
+hostmakedepends="meson pkgconf gettext wayland-protocols"
+makedepends="glib-devel gtk+3-devel gdk-pixbuf-devel cairo-devel pango-devel
+ librsvg-devel libX11-devel libXext-devel wayland-devel gtk-layer-shell-devel"
+depends="glib gtk+3 gdk-pixbuf cairo pango librsvg libX11 libXext
+ wayland gtk-layer-shell hicolor-icon-theme"
+short_desc="Big WindowMaker horizontal tabbed dock for Window Maker and wlmaker"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-2.0-or-later"
+homepage="https://github.com/big-windowmaker/tabbed-dock"
+distfiles="https://github.com/big-windowmaker/tabbed-dock/archive/refs/tags/v${version}.tar.gz"
+checksum=c38d91c287bb3c43bf2bfe429b51e73c17928024b7cd3a2b1e87f79b472fa593
+
+do_install() {
+	meson install -C build --destdir "${DESTDIR}" --no-rebuild
+	vdoc README.md
+	vdoc CHANGELOG.md
+	vdoc CREDITS.md
+	vdoc LICENSE
+}

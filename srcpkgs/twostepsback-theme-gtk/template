@@ -1,7 +1,7 @@
 # Template file for 'twostepsback-theme-gtk'
 pkgname=twostepsback-theme-gtk
 version=0.2
-revision=1
+revision=2
 short_desc="Gtk 2, 3 and 4 theme with the NeXTSTEP look"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-3.0-or-later"
@@ -10,6 +10,6 @@ distfiles="https://www-vide-memoire.pages-perso.free.fr/pages/onestepback/TwoSte
 checksum=d5eef5a4ba265c8a402f786e6e7fc64fd62969ae69acb65f06a6569ebc75ba0b
 
 do_install() {
-    vmkdir usr/share/themes
-    vcopy * usr/share/themes
+	vmkdir usr/share/themes/TwoStepsBack
+	vcopy * usr/share/themes/TwoStepsBack
 }

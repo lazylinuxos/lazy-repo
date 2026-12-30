@@ -1,0 +1,63 @@
+! Configuração do wdm (WINGs Display Manager) para o Big WindowMaker.
+! Recursos no formato do xdm; ver wdm(1) e xdm(1).
+!
+! Registro: syslog (journalctl -u wdm). Para depurar, troque debugLevel por 4.
+DisplayManager.servers:		/etc/wdm/Xservers
+DisplayManager.useSyslog:	true
+DisplayManager.syslogFacility:	LOG_AUTHPRIV
+DisplayManager.debugLevel:	2
+DisplayManager.pidFile:		/run/wdm.pid
+DisplayManager.authDir:		/var/lib/wdm
+DisplayManager.accessFile:	/etc/wdm/Xaccess
+! Sem XDMCP: o wdm só gerencia o servidor X local.
+DisplayManager.requestPort:	0
+! Idioma da tela de login e das sessões: o do sistema (/etc/locale.conf,
+! que o systemd passa ao serviço).
+DisplayManager.exportList:	LANG LANGUAGE LC_MESSAGES TZ
+DisplayManager._0.authorize:	true
+DisplayManager*resources:	/etc/wdm/Xresources
+DisplayManager*setup:		/etc/wdm/Xsetup_0
+DisplayManager*startup:		/etc/wdm/Xstartup
+DisplayManager*reset:		/etc/wdm/Xreset
+DisplayManager*session:		/etc/wdm/Xsession
+DisplayManager*userPath:	/usr/local/sbin:/usr/local/bin:/usr/bin
+DisplayManager*systemPath:	/usr/local/sbin:/usr/local/bin:/usr/bin
+! Um servidor X novo a cada sessão (como o LightDM).
+DisplayManager*terminateServer:	true
+!
+! Tela de login (wdmLogin)
+DisplayManager*wdmLogin:	/usr/bin/wdmLogin
+DisplayManager*wdmLoginConfig:	/etc/wdm/wdmLogin-config
+DisplayManager*wdmLogo:		/usr/share/backgrounds/lazylinux.png
+DisplayManager*wdmBg:		pixmap:/usr/share/backgrounds/lazylinux_bg.png
+DisplayManager*wdmAnimations:	true
+! Usuário escolhido numa lista (contas com UID entre UID_MIN e UID_MAX do
+! /etc/login.defs, shell do /etc/shells, não bloqueadas); o último item,
+! "Outro...", abre o campo de texto (LDAP, contas ocultas). false = só o
+! campo de texto.
+DisplayManager*wdmUserList:	true
+! Login automático na primeira tela desde o boot (sessão live): entra como
+! wdmDefaultUser com a senha wdmDefaultPasswd, pelo PAM, na
+! wdmDefaultSession; depois de sair da sessão, a tela aparece.
+DisplayManager*wdmAutoLogin:	false
+! Login automático do sistema instalado: este arquivo do root, com o nome de
+! uma conta, faz a primeira tela desde o boot entrar nela sem senha (serviço
+! PAM wdm-autologin), na última sessão que ela escolheu. Sem o arquivo, a
+! tela de login aparece. O instalador o cria quando "Entrar automaticamente"
+! é marcado; para desligar, apague-o. Só no display :0.
+DisplayManager._0.wdmAutoLoginFile:	/etc/wdm/autologin
+! Reiniciar e desligar pela tela de login, sem senha (como no LightDM).
+DisplayManager*wdmReboot:	/usr/bin/shutdown -r now
+DisplayManager*wdmHalt:		/usr/bin/shutdown -p now
+DisplayManager*wdmVerify:	false
+DisplayManager*wdmRoot:		false
+!
+! Sessões: wdmWm vazio = lista dos .desktop de xsessions e wayland-sessions.
+! A sessão escolhida por cada usuário fica em wdmSessionStateDir.
+DisplayManager*wdmWm:
+DisplayManager*wdmDefaultSession:	x11/lazy-windowmaker
+DisplayManager*wdmXSessionDirs:		/usr/local/share/xsessions:/usr/share/xsessions
+DisplayManager*wdmWaylandSessionDirs:	/usr/local/share/wayland-sessions:/usr/share/wayland-sessions
+DisplayManager*wdmWaylandSession:	/etc/wdm/Wsession
+DisplayManager*wdmSessionStateDir:	/var/lib/wdm/sessions
+DisplayManager*wdmRunDir:		/run/wdm

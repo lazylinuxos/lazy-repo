@@ -1,0 +1,5 @@
+{
+  geometry = ("660", "270");
+  aa = "true";
+  animations = "true";
+}

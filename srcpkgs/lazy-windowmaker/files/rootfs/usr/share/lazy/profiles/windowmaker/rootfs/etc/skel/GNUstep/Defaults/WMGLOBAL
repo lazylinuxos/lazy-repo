@@ -1,0 +1,8 @@
+{
+  SystemFont = "Noto Sans,sans serif:pixelsize=12";
+  BoldSystemFont = "Noto Sans,sans serif:bold:pixelsize=12";
+  MenuTextFont = "Noto Sans,sans serif:pixelsize=12";
+  WindowTitleFont = "Noto Sans,sans serif:bold:pixelsize=12";
+  IconTitleFont = "Noto Sans,sans serif:pixelsize=11";
+  ClipTitleFont = "Noto Sans,sans serif:bold:pixelsize=11";
+}

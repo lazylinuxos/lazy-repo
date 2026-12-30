@@ -1,0 +1,66 @@
+From: Rafael Ruscher <rruscher@gmail.com>
+Subject: [PATCH] wdm: remember the right session
+
+The length of a session was taken from the wall clock. When the network set
+it backwards during the session, the session looked shorter than 10 s, was
+reported as one that died at once and the choice was forgotten.
+
+The recovery session (DesktopNames=BigRecovery) is not remembered, as in the
+BigLinux greeter: the next login goes back to the desktop it repaired.
+---
+--- a/src/wdm/session.c
++++ b/src/wdm/session.c
+@@ -84,6 +84,17 @@
+  * so the user sees why the login screen came back. */
+ #define SHORT_SESSION_SECONDS 10
+ 
++/* Seconds since boot: the wall clock is often set, backwards too, when the
++ * network comes up during the first session. */
++static time_t
++SecondsSinceBoot (void)
++{
++    struct timespec	now;
++
++    clock_gettime (CLOCK_BOOTTIME, &now);
++    return now.tv_sec;
++}
++
+ #ifdef HAVE_SHADOW_H
+ #include <shadow.h>
+ #endif
+@@ -466,9 +477,14 @@
+ 	    WDMSaveLastUser (wdmSessionStateDir, greet.name);	/* preselected in the list */
+ 	if (verify.sessionKey && wdmSessionStateDir && *wdmSessionStateDir) {
+ 	    previousKey = WDMLoadUserSession (wdmSessionStateDir, greet.name);
+-	    savedKey = WDMSaveUserSession (wdmSessionStateDir, greet.name, verify.sessionKey);
+-	    if (!savedKey)
+-		WDMDebug ("could not save the session of %s\n", greet.name);
++	    /* big-recovery: a session with this DesktopNames repairs the
++	     * desktop; the next login goes back to the one used before */
++	    if (strcmp (verify.sessionDesktop, "BigRecovery") != 0) {
++		savedKey = WDMSaveUserSession (wdmSessionStateDir, greet.name, verify.sessionKey);
++		if (!savedKey)
++		    WDMDebug ("could not save the session of %s\n", greet.name);
++	    } else if (previousKey && strcmp (previousKey, verify.sessionKey) == 0)
++		WDMSaveUserSession (wdmSessionStateDir, greet.name, NULL);	/* stored by wdm 1.28-18 */
+ 	}
+ 	if (verify.sessionType == WDM_SESSION_WAYLAND) {
+ 	    if (!StopServerForWayland (d, dpy)) {
+@@ -481,7 +497,7 @@
+ 	    }
+ 	    SetTTYOwner (DisplayVT (d), verify.uid);
+ 	}
+-	sessionStart = time (NULL);
++	sessionStart = SecondsSinceBoot ();
+ 	clientPid = 0;
+ 	if (!Setjmp (abortSession)) {
+ 	    (void) Signal (SIGTERM, catchTerm);
+@@ -536,7 +552,7 @@
+ 	}
+     }
+     if (sessionStart && verify.sessionType >= 0) {
+-	long seconds = (long) (time (NULL) - sessionStart);
++	long seconds = (long) (SecondsSinceBoot () - sessionStart);
+ 
+ 	if (seconds < SHORT_SESSION_SECONDS) {
+ 	    char buf[32];

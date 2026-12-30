@@ -9,8 +9,9 @@ case "$dm_pkg" in
     lazy-lightdm) service=lightdm ;;
     lazy-sddm) service=sddm ;;
     lazy-greetd-dms|lazy-greetd-noctalia) service=greetd ;;
+    lazy-wdm) service=wdm ;;
     *)
-        echo "usage: apply-dm.sh <lazy-lightdm|lazy-sddm|lazy-greetd-dms|lazy-greetd-noctalia>" >&2
+        echo "usage: apply-dm.sh <lazy-lightdm|lazy-sddm|lazy-greetd-dms|lazy-greetd-noctalia|lazy-wdm>" >&2
         exit 2
         ;;
 esac
@@ -34,7 +35,7 @@ if [ -d "$dm_dir/$dm_pkg" ]; then
     done
 fi
 
-for other in lightdm sddm greetd; do
+for other in lightdm sddm greetd wdm; do
     rm -f "/etc/runit/runsvdir/default/$other"
 done
 if [ -d "/etc/sv/$service" ]; then

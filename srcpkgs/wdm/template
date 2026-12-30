@@ -1,56 +1,44 @@
 # Template file for 'wdm'
 pkgname=wdm
 version=1.28
-revision=1
+revision=3
 build_style=gnu-configure
 configure_args="
  --prefix=/usr
- --sysconfdir=/etc/wdm
- --localedir=/usr/share/locale
+ --sysconfdir=/etc
  --mandir=/usr/share/man
+ --localstatedir=/var/lib/wdm
  --with-wdmdir=/etc/wdm
- --with-fakehome=/var/empty
+ --with-nlsdir=/usr/share/locale
+ --with-gfxdir=/usr/share/wdm/pixmaps
+ --with-fakehome=/var/lib/wdm
+ --with-runlockdir=/run
+ --with-logdir=/var/log
+ --with-defuserpath=/usr/local/sbin:/usr/local/bin:/usr/bin
+ --with-defsystempath=/usr/local/sbin:/usr/local/bin:/usr/bin
+ --enable-pam
+ --with-pamdir=/etc/pam.d
  --enable-aafont
- --enable-exitlogin
 "
 hostmakedepends="autoconf automake libtool gettext-devel pkg-config"
-makedepends=" libX11-devel libXau-devel libXdmcp-devel libXinerama-devel
- libXmu-devel libXpm-devel WindowMaker-devel libXft-devel pam-devel dbus-devel
+makedepends="libX11-devel libXau-devel libXdmcp-devel libXinerama-devel
+ libXmu-devel libXpm-devel WindowMaker-devel libXft-devel pango-devel pam-devel dbus-devel
 "
-depends="WindowMaker pam-base dbus"
-short_desc="WINGs Display Manager"
+depends="WindowMaker pam-base dbus elogind"
+short_desc="WINGs Display Manager with X11 and Wayland session support"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-2.0-or-later"
 homepage="https://github.com/lazylinuxos/wdm"
-distfiles="https://github.com/lazylinuxos/${pkgname}/archive/refs/tags/${version}.tar.gz"
-checksum=6e9623ec1679dfcbdf6ca94945715f8ead92f8f824bfaf0f5fe5b550343caad0
+distfiles="https://snapshot.debian.org/archive/debian/20230829T151102Z/pool/main/w/wdm/wdm_1.28.orig.tar.gz"
+checksum=dbd4a1fe635592bda8ff748f6c071ba29141c7ea41c80477a64bf672c5d072b7
 
 pre_configure() {
+	export CFLAGS="${CFLAGS} -std=gnu17"
 	autoreconf -fiv
 }
 
 do_install() {
-	make DESTDIR=${DESTDIR} install
-
-	# Extra utilities not installed by default
-	vbin bin/TestLogin
-	vbin bin/wdmChooser
-	vbin bin/wdmPrefs
-
-	# PAM configuration (Void standard)
-	vmkdir etc/pam.d
-	cat > ${DESTDIR}/etc/pam.d/wdm << 'EOF'
-auth       include      system-login
-account    include      system-login
-password   include      system-login
-session    include      system-login
-EOF
-
-	# Runtime dirs expected by wdm
-	# vmkdir etc/wdm/authdir
-	# vmkdir var/empty
-
-	chmod 0644 ${DESTDIR}/etc/wdm/wdm-config
-
+	make DESTDIR="${DESTDIR}" install-bin install-doc install-nls-yes
+	vmkdir var/lib/wdm/sessions
 	vsv wdm
 }

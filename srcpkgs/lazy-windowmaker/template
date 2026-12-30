@@ -1,0 +1,18 @@
+# Template file for 'lazy-windowmaker'
+pkgname=lazy-windowmaker
+version=2026.12
+revision=4
+archs="x86_64"
+create_wrksrc=yes
+depends="NetworkManager alsa-pipewire dbus elogind papirus-icon-theme pipewire
+ polkit power-profiles-daemon wireplumber WindowMaker xlibre xlibre-repo wlmaker
+ wmake-zones wmpulsemixer twostepsback-theme-gtk tabbed-dock acpi
+ xorg-server-xwayland lazy-common-config lazy-wallpapers lazy-wdm"
+short_desc="LazyLinux WindowMaker desktop profile"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/lazylinuxos/lazylinux-mklive"
+
+do_install() {
+	vcopy "${FILESDIR}/rootfs/*" /
+}

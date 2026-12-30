@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=wlmaker
+export XDG_SESSION_DESKTOP=wlmaker
+export DESKTOP_SESSION=lazy-wlmaker
+export QT_QPA_PLATFORM='wayland;xcb'
+export MOZ_ENABLE_WAYLAND=1
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+export GTK_THEME=TwoStepsBack
+
+if [ -r /etc/locale.conf ]; then
+    set -a
+    . /etc/locale.conf
+    set +a
+fi
+
+if ! command -v wlmaker >/dev/null 2>&1; then
+    echo "lazy-windowmaker: wlmaker is not installed" >&2
+    exit 127
+fi
+
+# Stock wlmaker supports --start_xwayland; Big WindowMaker builds also add --lazy_xwayland.
+args="--start_xwayland"
+if grep -qa lazy_xwayland "$(command -v wlmaker)" 2>/dev/null; then
+    args="$args --lazy_xwayland"
+fi
+exec wlmaker $args
