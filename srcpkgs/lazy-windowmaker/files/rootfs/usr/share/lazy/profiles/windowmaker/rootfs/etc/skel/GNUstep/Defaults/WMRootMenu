@@ -1,4 +1,4 @@
-(
+("LazyLinux",
   (Terminal, EXEC, "nare"),
   (Files, EXEC, "Thunar"),
   ("Run...", EXEC, "rofi -show run"),

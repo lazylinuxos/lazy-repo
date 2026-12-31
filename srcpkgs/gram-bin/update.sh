@@ -6,10 +6,7 @@ printf "Checking latest version\n"
 __dir="$(dirname "${BASH_SOURCE[0]}")"
 
 REPO="GramEditor/gram"
-API="https://codeberg.org/api/v1/repos/${REPO}/releases"
-
-# get latest release tag
-LATEST_VERSION=$(curl -s "${API}" | jq -r '.[0].tag_name')
+LATEST_VERSION=$(git ls-remote --tags --refs https://codeberg.org/${REPO}.git | awk -F/ '{print $NF}' | sort -V | tail -n1)
 
 export VERSION=${LATEST_VERSION#"v"}
 CURRENT_VERSION=$(grep -E '^version=' "${__dir}/template" | cut -d= -f2)
