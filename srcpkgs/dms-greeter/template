@@ -1,7 +1,7 @@
 # Template file for 'dms-greeter'
 pkgname=dms-greeter
-version=2.2.1
-revision=3
+version=2.2.2
+revision=1
 build_style=go
 build_wrksrc="core"
 go_import_path="github.com/duxlabs-dev/dux-greeter/core"
@@ -16,7 +16,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-greeter"
 distfiles="https://github.com/duxlabs-dev/dux-greeter/releases/download/v${version}/dank-greeter-${version}.tar.gz"
-checksum=030ddc89300350f1755adab8c1e51f05b3246df4cf46fa3163249cbe0a98a797
+checksum=70fcfed3f4650408316e8c875dffffdb64804106c83c84983d23b9e983b53627
 
 pre_build() {
 	make sync-shell

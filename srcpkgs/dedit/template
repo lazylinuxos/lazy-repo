@@ -1,6 +1,6 @@
 # Template file for 'dedit'
 pkgname=dedit
-version=2.2.1
+version=2.2.2
 revision=1
 build_style=go
 build_wrksrc="core"
@@ -15,7 +15,7 @@ license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-edit"
 changelog="https://github.com/duxlabs-dev/dux-edit/releases"
 distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dedit-${version}.tar.gz"
-checksum=bd94ae2eec27e1790fe6bee93d9311e6bccfec9b5c950656969fd5f479ded34b
+checksum=06ce174abc045a24f0cd39539c02e2d4ef15aba530cac6efcdaa4374a75c6225
 
 pre_build() {
 	export GOTOOLCHAIN=auto
