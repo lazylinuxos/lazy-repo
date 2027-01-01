@@ -1,6 +1,6 @@
 # Template file for 'odin'
 pkgname=odin
-version=2026.12
+version=2026.12a
 revision=1
 _tag="dev-${version//./-}"
 build_style="gnu-makefile"
@@ -14,7 +14,7 @@ maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="zlib"
 homepage="https://odin-lang.org/"
 distfiles="https://github.com/odin-lang/Odin/archive/refs/tags/${_tag}.tar.gz"
-checksum=7e696509647cba80d67648ed65ae2302c490d50c6132314ba69fdacec38f5c1c
+checksum=fdeecaf1d5cf5d3874f848d8fd9730783b7449a1bb75a01de7436558c501f9db
 skiprdeps="/usr/lib/odin/vendor/raylib/linux-arm64/libraylib.so.600"
 nostrip=yes
 

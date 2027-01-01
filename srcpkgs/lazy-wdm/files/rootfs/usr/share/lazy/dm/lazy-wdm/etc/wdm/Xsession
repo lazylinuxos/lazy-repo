@@ -37,7 +37,7 @@ fi
 unset file errfile
 
 if [ $# -eq 0 ]; then
-    # Nenhuma sessão instalada: ~/.xsession, Big WindowMaker ou Window Maker.
+    # Nenhuma sessão instalada: ~/.xsession, LazyLinux WindowMaker ou Window Maker.
     if [ -x "$HOME/.xsession" ]; then
         set -- "$HOME/.xsession"
     elif command -v startbigwm >/dev/null 2>&1; then

@@ -1,0 +1,120 @@
+--- a/src/config.c	2026-12-31 07:37:51.000000000 +0400
++++ b/src/config.c	2027-01-01 16:19:56.978682801 +0400
+@@ -2,6 +2,7 @@
+ #include "config.h"
+ #include "types.h"
+ #include "oxwc.h"
++#include "oxwc-build-config.h"
+ #include <lua.h>
+ #include <lauxlib.h>
+ #include <lualib.h>
+@@ -22,14 +23,6 @@
+ #define REGISTRY_CONFIG "oxwc.config"
+ #define REGISTRY_SERVER "oxwc.server"
+ 
+-static const char config_template[] = {
+-#embed "../templates/config.lua" suffix(, 0)
+-};
+-
+-static const char api_template[] = {
+-#embed "../templates/oxwc.lua" suffix(, 0)
+-};
+-
+ static const char luarc_template[] =
+ 	"{\n"
+ 	"  \"runtime.version\": \"Lua 5.4\",\n"
+@@ -1250,24 +1243,81 @@
+ 	return true;
+ }
+ 
++static char *read_file(const char *path) {
++    FILE *f = fopen(path, "rb");
++    if (!f) return NULL;
++
++    if (fseek(f, 0, SEEK_END) != 0) {
++        fclose(f);
++        return NULL;
++    }
++
++    long size = ftell(f);
++    if (size < 0 || fseek(f, 0, SEEK_SET) != 0) {
++        fclose(f);
++        return NULL;
++    }
++
++    char *content = malloc((size_t)size + 1);
++    if (!content) {
++        fclose(f);
++        return NULL;
++    }
++
++    size_t n = fread(content, 1, (size_t)size, f);
++    fclose(f);
++
++    if (n != (size_t)size) {
++        free(content);
++        return NULL;
++    }
++
++    content[n] = '\0';
++    return content;
++}
++
+ /**
+  * writes config.lua if missing, always refreshes lib/oxwc.lua and .luarc.json
+  * for the lua lsp
+  */
+ static void install_templates(const char *dir, const char *config_path) {
+-	char path[4096];
+-	mkdir(dir, 0755);
+-	snprintf(path, sizeof(path), "%s/lib", dir);
+-	mkdir(path, 0755);
+-
+-	if (access(config_path, F_OK) != 0) {
+-		if (write_file(config_path, config_template))
+-			fprintf(stderr, "oxwc: wrote default config to %s\n", config_path);
+-	}
+-	snprintf(path, sizeof(path), "%s/lib/oxwc.lua", dir);
+-	write_file(path, api_template);
+-	snprintf(path, sizeof(path), "%s/.luarc.json", dir);
+-	if (access(path, F_OK) != 0) write_file(path, luarc_template);
++    char path[4096];
++
++    mkdir(dir, 0755);
++    snprintf(path, sizeof(path), "%s/lib", dir);
++    mkdir(path, 0755);
++
++    char template_path[4096];
++
++    snprintf(template_path, sizeof(template_path),
++             "%s/config.lua", OXWC_TEMPLATE_DIR);
++
++    char *config_template = read_file(template_path);
++
++    if (access(config_path, F_OK) != 0 && config_template) {
++        if (write_file(config_path, config_template))
++            fprintf(stderr, "oxwc: wrote default config to %s\n", config_path);
++    }
++
++    free(config_template);
++
++    snprintf(template_path, sizeof(template_path),
++             "%s/oxwc.lua", OXWC_TEMPLATE_DIR);
++
++    char *api_template = read_file(template_path);
++
++    if (api_template) {
++        snprintf(path, sizeof(path), "%s/lib/oxwc.lua", dir);
++        write_file(path, api_template);
++        free(api_template);
++    } else {
++        fprintf(stderr, "oxwc: could not read API template: %s\n",
++                template_path);
++    }
++
++    snprintf(path, sizeof(path), "%s/.luarc.json", dir);
++    if (access(path, F_OK) != 0)
++        write_file(path, luarc_template);
+ }
+ 
+ bool config_init(oxwc_server *server, const char *path) {

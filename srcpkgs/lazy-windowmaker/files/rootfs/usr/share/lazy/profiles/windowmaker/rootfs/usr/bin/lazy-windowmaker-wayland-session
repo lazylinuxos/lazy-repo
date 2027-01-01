@@ -21,7 +21,7 @@ if ! command -v wlmaker >/dev/null 2>&1; then
     exit 127
 fi
 
-# Stock wlmaker supports --start_xwayland; Big WindowMaker builds also add --lazy_xwayland.
+# Stock wlmaker supports --start_xwayland; LazyLinux wlmaker also adds --lazy_xwayland.
 args="--start_xwayland"
 if grep -qa lazy_xwayland "$(command -v wlmaker)" 2>/dev/null; then
     args="$args --lazy_xwayland"

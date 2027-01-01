@@ -1,7 +1,7 @@
 # Template file for 'wmake-zones'
 pkgname=wmake-zones
 version=0.6.2
-revision=1
+revision=4
 build_style=meson
 hostmakedepends="pkg-config"
 makedepends="librsvg-devel wayland-devel wayland-protocols"
@@ -19,10 +19,5 @@ checksum=bb49569826ee52d3e7df2e06e3eca76aece826ebbc1f689204fd5de820397853
 nostrip=yes
 
 post_install() {
-	vdoc README.md
-	vmkdir usr/share/doc/wmake-zones
-	vcopy docs usr/share/doc/wmake-zones/docs
 	vdoc ${FILESDIR}/README.voidlinux
-
-	rm -rf ${DESTDIR}/usr/share/doc/${pkgname}/docs/screenshots
 }

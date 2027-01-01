@@ -1,4 +1,4 @@
-! Configuração do wdm (WINGs Display Manager) para o Big WindowMaker.
+! Configuração do wdm (WINGs Display Manager) para o LazyLinux WindowMaker.
 ! Recursos no formato do xdm; ver wdm(1) e xdm(1).
 !
 ! Registro: syslog (journalctl -u wdm). Para depurar, troque debugLevel por 4.

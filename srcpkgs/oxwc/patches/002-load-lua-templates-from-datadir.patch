@@ -1,0 +1,30 @@
+--- a/meson.build	2026-12-31 07:37:51.000000000 +0400
++++ b/meson.build	2027-01-01 16:21:45.744172412 +0400
+@@ -11,6 +11,17 @@
+   ],
+ )
+ 
++conf = configuration_data()
++conf.set_quoted(
++  'OXWC_TEMPLATE_DIR',
++  get_option('prefix') / get_option('datadir') / 'oxwc',
++)
++
++configure_file(
++  output: 'oxwc-build-config.h',
++  configuration: conf,
++)
++
+ cc = meson.get_compiler('c')
+ add_project_arguments(
+   '-D_POSIX_C_SOURCE=200809L',
+@@ -204,3 +215,9 @@
+   files('src/msg.c'),
+   install: true,
+ )
++
++install_data(
++  'templates/config.lua',
++  'templates/oxwc.lua',
++  install_dir: get_option('datadir') / 'oxwc',
++)

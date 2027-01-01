@@ -1,7 +1,7 @@
 # Template file for 'lazy-wdm'
 pkgname=lazy-wdm
 version=2026.12
-revision=1
+revision=2
 archs="x86_64"
 create_wrksrc=yes
 depends="wdm lazy-common-config"

@@ -1,7 +1,7 @@
 # Template file for 'WindowMaker'
 pkgname=WindowMaker
 version=0.96.0.130
-revision=1
+revision=2
 build_style=gnu-configure
 configure_args="--enable-xinerama --localedir=/usr/share/locale
  --enable-usermenu --enable-modelock --enable-randr --enable-wmreplace
@@ -20,12 +20,12 @@ conf_files="
  /etc/WindowMaker/WMWindowAttributes
  /etc/WindowMaker/WMState
  /etc/WindowMaker/WMGLOBAL"
-short_desc="X11 window manager with a NEXTSTEP look and feel (Big WindowMaker fixes)"
+short_desc="X11 window manager with a NEXTSTEP look and feel"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="GPL-2.0-or-later, WTFPL"
 homepage="https://github.com/lazylinuxos/wmaker"
-distfiles="https://github.com/lazylinuxos/wmaker/archive/61b49d7e24027de4189dcfecfc87c4ecbaee3b99.tar.gz"
-checksum=8aa18ba0eff37e87872aec28e913393e1c0a7898da9093386a79e591ddfc9412
+distfiles="https://github.com/lazylinuxos/wmaker/archive/3c8be32f9488dfa79d2062302aec4272a005c93f.tar.gz"
+checksum=6da98743901696947f2bd6c5868dfb71e8273ea114297b56531af1bd6c3a6864
 make_check=no
 
 pre_configure() {

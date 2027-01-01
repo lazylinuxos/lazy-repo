@@ -1,0 +1,15 @@
+# Template file for 'oxwc'
+pkgname=oxwc
+version=0.1.0
+revision=1
+build_style=meson
+hostmakedepends="meson ninja pkg-config"
+makedepends="wayland-devel libxkbcommon-devel libdrm-devel
+ libgbm-devel MesaLib-devel libinput-devel eudev-libudev-devel
+ libseat-devel libxcb-devel libXcursor-devel cairo-devel pango-devel"
+short_desc="Minimal Lua-configurable Wayland compositor independent of wlroots"
+maintainer="nerdyslacker <karyan40024@gmail.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/tonybanters/oxwc"
+distfiles="https://github.com/tonybanters/oxwc/archive/refs/tags/v${version}.tar.gz"
+checksum=a985465df1c11ab3258617c5d495485855a4352fdc051d0411699260da665932

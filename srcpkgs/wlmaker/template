@@ -1,7 +1,7 @@
 # Template file for 'wlmaker'
 pkgname=wlmaker
 version=0.8.1.96
-revision=1
+revision=3
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=None -Dconfig_DEBUG=OFF -Dconfig_OPTIM=ON"
 hostmakedepends="cmake pkgconf gettext wayland-protocols bison flex"
@@ -12,14 +12,14 @@ makedepends="cairo-devel glib-devel libglvnd-devel libinput-devel librsvg-devel
 depends="cairo glib glibc hicolor-icon-theme libglvnd libinput librsvg
  libpulseaudio libxcb libxdg-basedir libxkbcommon ncurses pixman wayland
  wlroots0.20 xorg-server-xwayland"
-short_desc="Wayland compositor inspired by WindowMaker (Big WindowMaker fixes)"
+short_desc="Wayland compositor inspired by WindowMaker"
 maintainer="nerdyslacker <karyan40024@gmail.com>"
 license="Apache-2.0, BSD-3-Clause"
 homepage="https://github.com/lazylinuxos/wlmaker"
-distfiles="https://github.com/lazylinuxos/wlmaker/archive/0d5330b99ade38ed409d327cf7001e31ba9ba85e.tar.gz
+distfiles="https://github.com/lazylinuxos/wlmaker/archive/ca8ce72b15e6b59bc1e4c43c25b7f9ed375eee9c.tar.gz
  https://github.com/phkaeser/libbase/archive/c64929f728804af44b1a06d6492efd5122465461.tar.gz>libbase.tar.gz
  https://github.com/benhoyt/inih/archive/26254ee9de7681f8825433415443e7116ff24b98.tar.gz>inih.tar.gz"
-checksum="dad08836b7e2fd62e4d430d3c7e052c104234ca379dc9d3374b93cff06661137
+checksum="fffa60c08ee6812952ea7124d02595899cc7e1d54f88b58960c91eadd86a5c70
  14725a7acc1540ad021bedc6ba8c597d233cbc3784f84d4ec28c3740cd7c0892
  c74d39d84755c54a1a546a282b3cfe12dace521c68ea4342f8582c961aff6fd0"
 skip_extraction="libbase.tar.gz inih.tar.gz"
