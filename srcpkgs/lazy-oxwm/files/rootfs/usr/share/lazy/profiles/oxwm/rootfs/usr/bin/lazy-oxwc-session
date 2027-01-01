@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=oxwc
+export XDG_SESSION_DESKTOP=oxwc
+export DESKTOP_SESSION=oxwc
+export QT_QPA_PLATFORM='wayland;xcb'
+export MOZ_ENABLE_WAYLAND=1
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+
+if [ -r /etc/locale.conf ]; then
+    set -a
+    . /etc/locale.conf
+    set +a
+fi
+
+if ! command -v oxwc >/dev/null 2>&1; then
+    echo "lazy-oxwc: oxwc is not installed" >&2
+    exit 127
+fi
+
+if command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- oxwc
+fi
+exec oxwc

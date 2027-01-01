@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=oxwc (Wayland, Experimental)
+Comment=Experimental Wayland session using oxwc
+Exec=/usr/bin/lazy-oxwc-session
+TryExec=oxwc
+Type=Application
+DesktopNames=oxwc
